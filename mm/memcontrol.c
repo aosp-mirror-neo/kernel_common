@@ -77,6 +77,7 @@
 #undef CREATE_TRACE_POINTS
 
 #include <trace/events/vmscan.h>
+#include <trace/hooks/mm.h>
 
 struct cgroup_subsys memory_cgrp_subsys __read_mostly;
 EXPORT_SYMBOL(memory_cgrp_subsys);
@@ -4146,6 +4147,7 @@ static void __mem_cgroup_free(struct mem_cgroup *memcg)
 {
 	int node;
 
+	trace_android_vh_mem_cgroup_free(memcg);
 	for_each_node(node) {
 		struct mem_cgroup_per_node *pn = memcg->nodeinfo[node];
 		if (!pn)
@@ -4230,6 +4232,7 @@ static struct mem_cgroup *mem_cgroup_alloc(struct mem_cgroup *parent)
 			__WB_COMPLETION_INIT(&memcg_cgwb_frn_waitq);
 #endif
 	lru_gen_init_memcg(memcg);
+	trace_android_vh_mem_cgroup_alloc(memcg);
 	return memcg;
 fail:
 	mem_cgroup_private_id_remove(memcg);

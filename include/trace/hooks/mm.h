@@ -79,6 +79,13 @@ DECLARE_HOOK(android_vh_watermark_fast_ok,
 DECLARE_HOOK(android_vh_workingset_memcg_refault_skip_account,
 	TP_PROTO(struct folio *folio, struct lruvec *lruvec, bool *skip),
 	TP_ARGS(folio, lruvec, skip));
+struct mem_cgroup;
+DECLARE_HOOK(android_vh_mem_cgroup_alloc,
+	TP_PROTO(struct mem_cgroup *memcg),
+	TP_ARGS(memcg));
+DECLARE_HOOK(android_vh_mem_cgroup_free,
+	TP_PROTO(struct mem_cgroup *memcg),
+	TP_ARGS(memcg));
 
 #endif /* _TRACE_HOOK_MM_H */
 /* This part must be outside protection */
