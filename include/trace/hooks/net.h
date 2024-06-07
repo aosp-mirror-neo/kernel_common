@@ -38,8 +38,12 @@ DECLARE_HOOK(android_vh_inet_create,
 	TP_PROTO(struct sock *sk, bool err), TP_ARGS(sk, err));
 DECLARE_HOOK(android_vh_inet_csk_clone_lock,
 	TP_PROTO(struct sock *newsk), TP_ARGS(newsk));
+DECLARE_HOOK(android_vh_sk_alloc,
+	TP_PROTO(struct sock *sk), TP_ARGS(sk));
 DECLARE_HOOK(android_vh_sk_clone,
 	TP_PROTO(struct sock *nsk), TP_ARGS(nsk));
+DECLARE_HOOK(android_vh_sk_free,
+	TP_PROTO(struct sock *sk), TP_ARGS(sk));
 DECLARE_HOOK(android_vh_sock_create,
 	TP_PROTO(struct sock *sk), TP_ARGS(sk));
 DECLARE_HOOK(android_vh_tcp_clean_rtx_queue,
