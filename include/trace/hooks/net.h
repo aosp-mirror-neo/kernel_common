@@ -32,8 +32,11 @@ DECLARE_HOOK(android_vh_ptype_head,
 	TP_PROTO(const struct packet_type *pt, struct list_head *vendor_pt),
 	TP_ARGS(pt, vendor_pt));
 
+struct in6_addr;
 struct sk_buff;
 struct sock;
+struct sockaddr_in6;
+struct sockaddr_in;
 DECLARE_HOOK(android_vh_inet_create,
 	TP_PROTO(struct sock *sk, bool err), TP_ARGS(sk, err));
 DECLARE_HOOK(android_vh_inet_csk_clone_lock,
@@ -68,9 +71,20 @@ DECLARE_HOOK(android_vh_tcp_state_change,
 	TP_ARGS(sk, reason, state));
 DECLARE_HOOK(android_vh_tcp_update_rtt,
 	TP_PROTO(struct sock *sk, long rtt), TP_ARGS(sk, rtt));
+DECLARE_HOOK(android_vh_tcp_v4_connect,
+	TP_PROTO(struct sock *sk, const struct sockaddr_in *usin), TP_ARGS(sk, usin));
+DECLARE_HOOK(android_vh_tcp_v6_connect,
+	TP_PROTO(struct sock *sk, const struct sockaddr_in6 *usin, int addr_len),
+	TP_ARGS(sk, usin, addr_len));
 DECLARE_HOOK(android_vh_udp_unicast_rcv_skb,
 	TP_PROTO(struct sk_buff *skb, struct sock *sk),
 	TP_ARGS(skb, sk));
+DECLARE_HOOK(android_vh_udp_v4_sendmsg,
+	TP_PROTO(struct sock *sk, __be32 daddr, __be16 dport),
+	TP_ARGS(sk, daddr, dport));
+DECLARE_HOOK(android_vh_udp_v6_sendmsg,
+	TP_PROTO(struct sock *sk, const struct in6_addr *daddr, __be16 dport),
+	TP_ARGS(sk, daddr, dport));
 DECLARE_HOOK(android_vh_uplink_send_msg,
 	TP_PROTO(struct sock *sk), TP_ARGS(sk));
 DECLARE_HOOK(android_vh_tcp_write_timeout_estab_retrans,

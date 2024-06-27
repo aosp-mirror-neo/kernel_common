@@ -1612,6 +1612,7 @@ do_udp_sendmsg:
 		connected = true;
 	}
 
+	trace_android_vh_udp_v6_sendmsg(sk, daddr, fl6->fl6_dport);
 	trace_android_vh_uplink_send_msg(sk);
 
 	if (!fl6->flowi6_oif)
