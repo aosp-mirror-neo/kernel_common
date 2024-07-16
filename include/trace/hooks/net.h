@@ -18,6 +18,14 @@ enum tcp_state_change_reason {
 };
 #endif
 
+/* ACK properties reported by android_vh_tcp_clean_rtx_queue(). */
+#define ANDROID_VH_TCP_ACK_F_DATA_ACKED          0x00004
+#define ANDROID_VH_TCP_ACK_F_RETRANS_DATA_ACKED  0x00008
+#define ANDROID_VH_TCP_ACK_F_SYN_ACKED           0x00010
+#define ANDROID_VH_TCP_ACK_F_ORIG_SACK_ACKED     0x00200
+#define ANDROID_VH_TCP_ACK_F_SACK_RENEGING       0x02000
+#define ANDROID_VH_TCP_ACK_F_ACK_MAYBE_DELAYED   0x10000
+
 struct packet_type;
 struct list_head;
 DECLARE_HOOK(android_vh_ptype_head,
@@ -29,6 +37,9 @@ DECLARE_HOOK(android_vh_inet_create,
 	TP_PROTO(struct sock *sk, bool err), TP_ARGS(sk, err));
 DECLARE_HOOK(android_vh_sock_create,
 	TP_PROTO(struct sock *sk), TP_ARGS(sk));
+DECLARE_HOOK(android_vh_tcp_clean_rtx_queue,
+	TP_PROTO(struct sock *sk, int flag, long seq_rtt_us),
+	TP_ARGS(sk, flag, seq_rtt_us));
 DECLARE_HOOK(android_vh_tcp_fastsyn,
 	TP_PROTO(struct sock *sk), TP_ARGS(sk));
 DECLARE_HOOK(android_vh_tcp_rcv_established_fast_path,
@@ -37,6 +48,8 @@ DECLARE_HOOK(android_vh_tcp_rcv_established_slow_path,
 	TP_PROTO(struct sock *sk), TP_ARGS(sk));
 DECLARE_HOOK(android_vh_tcp_rcv_rtt_update,
 	TP_PROTO(struct sock *sk, u32 sample, int win_dep), TP_ARGS(sk, sample, win_dep));
+DECLARE_HOOK(android_vh_tcp_rcv_synack,
+	TP_PROTO(struct sock *sk), TP_ARGS(sk));
 DECLARE_HOOK(android_vh_tcp_select_window,
 	TP_PROTO(struct sock *sk, u32 *win), TP_ARGS(sk, win));
 DECLARE_HOOK(android_vh_tcp_sock_error,

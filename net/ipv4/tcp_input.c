@@ -3600,6 +3600,26 @@ static void tcp_ack_tstamp(struct sock *sk, struct sk_buff *skb,
 	}
 }
 
+static inline int tcp_vh_clean_rtx_ack_flags(int flag)
+{
+	int ack_flags = 0;
+
+	if (flag & FLAG_DATA_ACKED)
+		ack_flags |= ANDROID_VH_TCP_ACK_F_DATA_ACKED;
+	if (flag & FLAG_RETRANS_DATA_ACKED)
+		ack_flags |= ANDROID_VH_TCP_ACK_F_RETRANS_DATA_ACKED;
+	if (flag & FLAG_SYN_ACKED)
+		ack_flags |= ANDROID_VH_TCP_ACK_F_SYN_ACKED;
+	if (flag & FLAG_ORIG_SACK_ACKED)
+		ack_flags |= ANDROID_VH_TCP_ACK_F_ORIG_SACK_ACKED;
+	if (flag & FLAG_SACK_RENEGING)
+		ack_flags |= ANDROID_VH_TCP_ACK_F_SACK_RENEGING;
+	if (flag & FLAG_ACK_MAYBE_DELAYED)
+		ack_flags |= ANDROID_VH_TCP_ACK_F_ACK_MAYBE_DELAYED;
+
+	return ack_flags;
+}
+
 /* Remove acknowledged frames from the retransmission queue. If our packet
  * is before the ack sequence we can discard it as it's confirmed to have
  * arrived at the other end.
@@ -3734,6 +3754,8 @@ static int tcp_clean_rtx_queue(struct sock *sk, const struct sk_buff *ack_skb,
 		sack_rtt_us = tcp_stamp_us_delta(tp->tcp_mstamp, sack->first_sackt);
 		ca_rtt_us = tcp_stamp_us_delta(tp->tcp_mstamp, sack->last_sackt);
 	}
+	trace_android_vh_tcp_clean_rtx_queue(sk, tcp_vh_clean_rtx_ack_flags(flag),
+					     seq_rtt_us);
 	rtt_update = tcp_ack_update_rtt(sk, flag, seq_rtt_us, sack_rtt_us,
 					ca_rtt_us, sack->rate);
 
@@ -6946,6 +6968,7 @@ consume:
 			tcp_ecn_rcv_synack(sk, skb, th,
 					   TCP_SKB_CB(skb)->ip_dsfield);
 
+		trace_android_vh_tcp_rcv_synack(sk);
 		tcp_init_wl(tp, TCP_SKB_CB(skb)->seq);
 		tcp_try_undo_spurious_syn(sk);
 		tcp_ack(sk, skb, FLAG_SLOWPATH);
