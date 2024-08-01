@@ -8,6 +8,16 @@
 #define _TRACE_HOOK_NET_VH_H
 #include <trace/hooks/vendor_hooks.h>
 
+#ifndef _ANDROID_VH_TCP_STATE_CHANGE_REASON_DEFINED
+#define _ANDROID_VH_TCP_STATE_CHANGE_REASON_DEFINED
+enum tcp_state_change_reason {
+	TCP_STATE_CHANGE_REASON_NORMAL,
+	TCP_STATE_CHANGE_REASON_SYN_RST,
+	TCP_STATE_CHANGE_REASON_WRITE_TIMEOUT,
+	TCP_STATE_CHANGE_REASON_RETRANSMIT
+};
+#endif
+
 struct packet_type;
 struct list_head;
 DECLARE_HOOK(android_vh_ptype_head,
@@ -19,6 +29,17 @@ DECLARE_HOOK(android_vh_inet_create,
 	TP_PROTO(struct sock *sk, bool err), TP_ARGS(sk, err));
 DECLARE_HOOK(android_vh_sock_create,
 	TP_PROTO(struct sock *sk), TP_ARGS(sk));
+DECLARE_HOOK(android_vh_tcp_fastsyn,
+	TP_PROTO(struct sock *sk), TP_ARGS(sk));
+DECLARE_HOOK(android_vh_tcp_select_window,
+	TP_PROTO(struct sock *sk, u32 *win), TP_ARGS(sk, win));
+DECLARE_HOOK(android_vh_tcp_sock_error,
+	TP_PROTO(struct sock *sk), TP_ARGS(sk));
+DECLARE_HOOK(android_vh_tcp_state_change,
+	TP_PROTO(struct sock *sk, enum tcp_state_change_reason reason, int state),
+	TP_ARGS(sk, reason, state));
+DECLARE_HOOK(android_vh_tcp_update_rtt,
+	TP_PROTO(struct sock *sk, long rtt), TP_ARGS(sk, rtt));
 DECLARE_HOOK(android_vh_uplink_send_msg,
 	TP_PROTO(struct sock *sk), TP_ARGS(sk));
 DECLARE_HOOK(android_vh_tcp_write_timeout_estab_retrans,
