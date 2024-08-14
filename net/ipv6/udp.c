@@ -58,6 +58,7 @@
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include <trace/events/skb.h>
+#include <trace/hooks/net.h>
 
 static void udpv6_destruct_sock(struct sock *sk)
 {
@@ -1563,6 +1564,7 @@ do_udp_sendmsg:
 				return -EAFNOSUPPORT;
 			}
 			dst = NULL;
+			trace_android_vh_uplink_send_msg(sk);
 			goto do_append_data;
 		}
 		release_sock(sk);
@@ -1608,6 +1610,8 @@ do_udp_sendmsg:
 		fl6->flowlabel = np->flow_label;
 		connected = true;
 	}
+
+	trace_android_vh_uplink_send_msg(sk);
 
 	if (!fl6->flowi6_oif)
 		fl6->flowi6_oif = READ_ONCE(sk->sk_bound_dev_if);

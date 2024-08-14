@@ -120,6 +120,7 @@
 #include <net/udp_tunnel.h>
 #include <net/gro.h>
 #include <net/rps.h>
+#include <trace/hooks/net.h>
 
 struct udp_table udp_table __read_mostly;
 
@@ -1281,6 +1282,8 @@ int udp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
 
 	if (msg->msg_flags & MSG_OOB) /* Mirror BSD error message compatibility */
 		return -EOPNOTSUPP;
+
+	trace_android_vh_uplink_send_msg(sk);
 
 	fl4 = &inet->cork.fl.u.ip4;
 	if (READ_ONCE(up->pending)) {
