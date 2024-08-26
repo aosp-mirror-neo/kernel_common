@@ -32,6 +32,7 @@ DECLARE_HOOK(android_vh_ptype_head,
 	TP_PROTO(const struct packet_type *pt, struct list_head *vendor_pt),
 	TP_ARGS(pt, vendor_pt));
 
+struct sk_buff;
 struct sock;
 DECLARE_HOOK(android_vh_inet_create,
 	TP_PROTO(struct sock *sk, bool err), TP_ARGS(sk, err));
@@ -63,13 +64,15 @@ DECLARE_HOOK(android_vh_tcp_state_change,
 	TP_ARGS(sk, reason, state));
 DECLARE_HOOK(android_vh_tcp_update_rtt,
 	TP_PROTO(struct sock *sk, long rtt), TP_ARGS(sk, rtt));
+DECLARE_HOOK(android_vh_udp_unicast_rcv_skb,
+	TP_PROTO(struct sk_buff *skb, struct sock *sk),
+	TP_ARGS(skb, sk));
 DECLARE_HOOK(android_vh_uplink_send_msg,
 	TP_PROTO(struct sock *sk), TP_ARGS(sk));
 DECLARE_HOOK(android_vh_tcp_write_timeout_estab_retrans,
 	TP_PROTO(struct sock *sk), TP_ARGS(sk));
 DECLARE_HOOK(android_vh_receive_sock,
 	TP_PROTO(struct sock *sk), TP_ARGS(sk));
-struct sk_buff;
 DECLARE_HOOK(android_vh_task_get_classid,
 	TP_PROTO(const struct sk_buff *skb, u32 *classid), TP_ARGS(skb, classid));
 /* macro versions of hooks are no longer required */
