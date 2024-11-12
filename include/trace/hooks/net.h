@@ -31,6 +31,10 @@ DECLARE_HOOK(android_vh_sock_create,
 	TP_PROTO(struct sock *sk), TP_ARGS(sk));
 DECLARE_HOOK(android_vh_tcp_fastsyn,
 	TP_PROTO(struct sock *sk), TP_ARGS(sk));
+DECLARE_HOOK(android_vh_tcp_rcv_established_fast_path,
+	TP_PROTO(struct sock *sk), TP_ARGS(sk));
+DECLARE_HOOK(android_vh_tcp_rcv_established_slow_path,
+	TP_PROTO(struct sock *sk), TP_ARGS(sk));
 DECLARE_HOOK(android_vh_tcp_rcv_rtt_update,
 	TP_PROTO(struct sock *sk, u32 sample, int win_dep), TP_ARGS(sk, sample, win_dep));
 DECLARE_HOOK(android_vh_tcp_select_window,
