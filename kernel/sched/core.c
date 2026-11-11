@@ -4036,12 +4036,18 @@ static void do_activate_blocked_waiter(struct rq *target_rq, struct task_struct 
 	int target_cpu = cpu_of(target_rq);
 
 	scoped_guard (raw_spinlock_irqsave, &p->pi_lock) {
+		int state = READ_ONCE(p->__state);
+
 		/* If task is no longer blocked, don't activate */
 		if (!p->is_blocked)
 			return;
 
 		/* Avoid racing with ttwu */
-		if (READ_ONCE(p->__state) == TASK_WAKING)
+		if (state == TASK_WAKING)
+			return;
+
+		/* Dead tasks don't activate */
+		if (state == TASK_DEAD || READ_ONCE(p->exit_state))
 			return;
 
 		if (READ_ONCE(p->on_rq)) {
