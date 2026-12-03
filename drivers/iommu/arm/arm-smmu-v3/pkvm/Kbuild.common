@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0
+hyp-obj-y += \
+	$(HYP_SMMU_V3_DRV_PATH)/pkvm/arm-smmu-v3-lib-hyp.o \
+	$(HYP_SMMU_V3_DRV_PATH)/arm-smmu-v3-common-lib.o \
+	$(HYP_SMMU_V3_DRV_PATH)/../../io-pgtable-arm.o \
+	$(HYP_ROOT_PATH)/lib/hweight.o
