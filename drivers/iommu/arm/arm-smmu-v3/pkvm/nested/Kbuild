@@ -1,6 +1,6 @@
 subdir-ccflags-y += -I$(srctree)/arch/arm64/kvm/hyp/include/
 subdir-ccflags-y += -DMODULE
 hyp-obj-y := arm-smmu-v3.o
-HYP_SMMU_V3_DRV_PATH := ../..
+smmu-hyp-prefix :=
 include $(srctree)/drivers/iommu/arm/arm-smmu-v3/pkvm/Kbuild.common
 include $(srctree)/arch/arm64/kvm/hyp/nvhe/Makefile.module
