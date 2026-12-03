@@ -21,18 +21,24 @@ hyp-obj-y += $(lib-objs)
 
 KBUILD_CFLAGS += -D __NO_FORTIFY
 
-HYP_ROOT_PATH := ../../../../..
-HYP_SMMU_V3_DRV_PATH := $(HYP_ROOT_PATH)/drivers/iommu/arm/arm-smmu-v3
-
-# Built-in only, the module builds the hypervisor part from pkvm/nested/Kbuild.
-ifeq ($(CONFIG_ARM_SMMU_V3_PKVM),y)
-hyp-obj-y += $(HYP_SMMU_V3_DRV_PATH)/pkvm/nested/arm-smmu-v3-hyp.o
+# Built-in only, modules build the hypervisor part from pkvm/{nested,pv}/Kbuild.
+ifneq ($(filter y,$(CONFIG_ARM_SMMU_V3_PKVM) $(CONFIG_ARM_SMMU_V3_PKVM_PV)),)
+smmu-hyp-prefix := iommu/arm-smmu-v3/
 include $(srctree)/drivers/iommu/arm/arm-smmu-v3/pkvm/Kbuild.common
+
+ifeq ($(CONFIG_ARM_SMMU_V3_PKVM),y)
+hyp-obj-y += $(smmu-hyp-prefix)arm-smmu-v3-hyp.o
+$(obj)/$(smmu-hyp-prefix)arm-smmu-v3-hyp.nvhe.o: \
+		$(smmu-hyp-src)/pkvm/nested/arm-smmu-v3-hyp.c FORCE
+	$(call if_changed_rule,cc_o_c)
 endif
 
 ifeq ($(CONFIG_ARM_SMMU_V3_PKVM_PV),y)
-hyp-obj-y += $(HYP_SMMU_V3_DRV_PATH)/pkvm/pv/arm-smmu-v3-pv.o
-include $(srctree)/drivers/iommu/arm/arm-smmu-v3/pkvm/Kbuild.common
+hyp-obj-y += $(smmu-hyp-prefix)arm-smmu-v3-pv.o
+$(obj)/$(smmu-hyp-prefix)arm-smmu-v3-pv.nvhe.o: \
+		$(smmu-hyp-src)/pkvm/pv/arm-smmu-v3-pv.c FORCE
+	$(call if_changed_rule,cc_o_c)
+endif
 endif
 
 # Path to simple_ring_buffer.c
