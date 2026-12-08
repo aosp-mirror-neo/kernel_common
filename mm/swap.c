@@ -39,6 +39,7 @@
 #include <linux/buffer_head.h>
 
 #include "internal.h"
+#include "p3s/swap.h"
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/pagemap.h>
@@ -538,6 +539,7 @@ void folio_add_lru_vma(struct folio *folio, struct vm_area_struct *vma)
 		mlock_new_folio(folio);
 	else
 		folio_add_lru(folio);
+	p3s_lru_add_drain(vma, folio);
 }
 
 /*

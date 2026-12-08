@@ -87,6 +87,7 @@
 #include <trace/hooks/mm.h>
 
 #include "internal.h"
+#include "p3s/mlock.h"
 #include <linux/p3s_user_pages.h>
 
 static struct kmem_cache *anon_vma_cachep;
@@ -1458,6 +1459,7 @@ static __always_inline void __folio_add_anon_rmap(struct folio *folio,
 	 */
 	if (folio_nr_pages(folio) == nr_pages)
 		mlock_vma_folio(folio, vma);
+	p3s_mlock_drain_local(folio, vma);
 }
 
 /**

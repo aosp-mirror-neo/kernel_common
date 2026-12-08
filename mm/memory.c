@@ -93,6 +93,7 @@
 #include "p3s/anon.h"
 #include "p3s/memory.h"
 #include "swap.h"
+#include "p3s/swap.h"
 #include "p3s/mlock.h"
 #include <linux/p3s_user_pages.h>
 
@@ -4785,6 +4786,7 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
 					workingset_refault(folio, shadow);
 
 				folio_add_lru(folio);
+				p3s_lru_add_drain(vma, folio);
 
 				/* To provide entry to swap_read_folio() */
 				folio->swap = entry;
@@ -4872,6 +4874,7 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
 		    !folio_test_ksm(folio) && !folio_test_lru(folio))
 			lru_add_drain();
 	}
+	p3s_lru_add_drain(vma, folio);
 
 	folio_throttle_swaprate(folio, GFP_KERNEL);
 
