@@ -12,6 +12,7 @@
   acpi_dev_found
   acpi_dev_free_resource_list
   acpi_dev_get_first_match_dev
+  acpi_dev_get_memory_resources
   acpi_dev_get_next_consumer_dev
   acpi_dev_get_pci_dev
   acpi_dev_get_property
@@ -44,6 +45,7 @@
   acpi_format_exception
   acpi_gbl_FADT
   acpi_get_devices
+  acpi_get_first_physical_node
   acpi_get_handle
   acpi_get_local_address
   acpi_get_local_u64_address
@@ -117,6 +119,7 @@
   __bitmap_and
   __bitmap_andnot
   __bitmap_clear
+  __bitmap_complement
   bitmap_find_next_zero_area_off
   bitmap_free
   bitmap_from_arr32
@@ -1022,6 +1025,14 @@
   free_percpu
   freezer_active
   freezing_slow_path
+  fsg_common_create_luns
+  fsg_common_free_buffers
+  fsg_common_remove_luns
+  fsg_common_set_cdev
+  fsg_common_set_inquiry_string
+  fsg_common_set_num_buffers
+  fsg_common_set_sysfs
+  fsg_config_from_params
   fwnode_create_software_node
   fwnode_find_reference
   fwnode_get_child_node_count
@@ -1084,6 +1095,7 @@
   gen_pool_free_owner
   get_device
   get_device_system_crosststamp
+  get_free_pages_noprof
   get_pid_task
   get_random_bytes
   get_random_u32
@@ -1092,6 +1104,7 @@
   __get_user_4
   __get_user_8
   get_zeroed_page_noprof
+  gpiochip_add_data_with_key
   gpiochip_add_pin_range_with_pins
   gpiochip_disable_irq
   gpiochip_dup_line_label
@@ -1103,6 +1116,7 @@
   gpiochip_irq_relres
   gpiochip_irq_reqres
   gpiochip_line_is_irq
+  gpiochip_remove
   gpiod_add_lookup_table
   gpiod_get
   gpiod_get_array_optional
@@ -1573,6 +1587,7 @@
   kstrtoint
   kstrtoint_from_user
   kstrtol_from_user
+  kstrtoll
   kstrtou16
   kstrtou8
   kstrtouint
@@ -1589,6 +1604,7 @@
   kthread_should_park
   kthread_should_stop
   kthread_stop
+  kthread_stop_put
   kthread_unpark
   kthread_unuse_mm
   kthread_use_mm
@@ -2076,10 +2092,12 @@
   pinctrl_register_mappings
   pinctrl_select_state
   pin_user_pages_fast
+  platform_bus
   platform_device_add
   platform_device_add_data
   platform_device_add_resources
   platform_device_alloc
+  platform_device_del
   platform_device_put
   platform_device_register
   platform_device_register_full
@@ -2398,6 +2416,9 @@
   sg_init_table
   sgl_alloc
   sgl_free
+  sg_miter_next
+  sg_miter_start
+  sg_miter_stop
   sg_nents
   __sg_page_iter_dma_next
   __sg_page_iter_next
@@ -2591,6 +2612,8 @@
   tb_xdomain_alloc_out_hopid
   tb_xdomain_disable_paths
   tb_xdomain_enable_paths
+  tb_xdomain_lane_bonding_disable
+  tb_xdomain_lane_bonding_enable
   tb_xdomain_release_in_hopid
   tb_xdomain_release_out_hopid
   tb_xdomain_request
@@ -2649,6 +2672,8 @@
   __tracepoint_xdp_exception
   trace_print_symbols_seq
   trace_raw_output_prep
+  trace_seq_printf
+  trace_seq_putc
   __trace_set_current_state
   __trace_trigger_soft_disabled
   try_module_get
@@ -2713,25 +2738,48 @@
   ttm_tt_init
   ttm_tt_restore
   ttm_tt_setup_backup
+  tty_encode_baud_rate
   tty_flip_buffer_push
+  tty_get_char_size
   __tty_insert_flip_string_flags
+  tty_kref_put
   tty_mode_ioctl
+  tty_port_tty_get
   tty_port_tty_hangup
+  tty_put_char
   tty_register_ldisc
   tty_termios_baud_rate
+  tty_termios_copy_hw
+  tty_termios_hw_change
   tty_unregister_ldisc
   tty_unthrottle
   typec_altmode2port
   typec_altmode_attention
+  typec_altmode_enter
+  typec_altmode_exit
+  typec_altmode_get_plug
+  typec_altmode_notify
+  typec_altmode_put_plug
+  __typec_altmode_register_driver
   typec_altmode_set_ops
+  typec_altmode_unregister_driver
   typec_altmode_update_active
   typec_altmode_vdm
+  typec_cable_altmode_enter
+  typec_cable_altmode_exit
+  typec_cable_altmode_unsupported
+  typec_cable_get
+  typec_cable_is_active
+  typec_cable_put
+  typec_find_orientation
   typec_find_port_data_role
   typec_find_port_power_role
   typec_find_power_role
   typec_get_drvdata
   typec_get_negotiated_svdm_version
   typec_match_altmode
+  typec_mode_selection_delete
+  typec_mode_selection_start
   typec_mux_get_drvdata
   typec_mux_put
   typec_mux_register
@@ -2761,8 +2809,11 @@
   typec_set_pwr_opmode
   typec_set_pwr_role
   typec_set_vconn_role
+  typec_switch_get_drvdata
   typec_switch_put
+  typec_switch_register
   typec_switch_set
+  typec_switch_unregister
   typec_unregister_altmode
   typec_unregister_cable
   typec_unregister_partner
@@ -2770,6 +2821,16 @@
   typec_unregister_port
   uart_read_port_properties
   ucs2_strnlen
+  ucsi_create
+  ucsi_destroy
+  ucsi_get_drvdata
+  ucsi_notify_common
+  ucsi_register
+  ucsi_resume
+  ucsi_set_drvdata
+  ucsi_suspend
+  ucsi_sync_control_common
+  ucsi_unregister
   __udelay
   unix_inq_len
   unix_outq_len
@@ -2794,6 +2855,10 @@
   up
   up_read
   up_write
+  usb_add_config
+  usb_add_function
+  usb_add_gadget_udc
+  usb_add_hcd
   usb_alloc_coherent
   usb_alloc_urb
   usb_altnum_to_altsetting
@@ -2808,22 +2873,43 @@
   usb_check_bulk_endpoints
   usb_check_int_endpoints
   usb_clear_halt
+  usb_composite_overwrite_options
+  usb_composite_probe
+  usb_composite_unregister
   usb_control_msg
   usb_control_msg_recv
   usb_control_msg_send
+  usb_create_hcd
+  usb_create_shared_hcd
+  usb_debug_root
+  usb_del_gadget_udc
   usb_deregister
+  usb_deregister_dev
   usb_disable_autosuspend
+  usb_disabled
   usb_driver_claim_interface
   usb_driver_release_interface
   usb_enable_autosuspend
+  usb_ep_set_maxpacket_limit
   usb_find_common_endpoints
   usb_find_common_endpoints_reverse
   usb_free_coherent
   usb_free_urb
+  usb_gadget_giveback_request
+  usb_gadget_udc_reset
   usb_get_descriptor
   usb_get_dev
   usb_get_from_anchor
+  usb_get_function
+  usb_get_function_instance
   usb_get_intf
+  usb_hcd_check_unlink_urb
+  usb_hcd_giveback_urb
+  usb_hcd_is_primary_hcd
+  usb_hcd_link_urb_to_ep
+  usb_hcd_poll_rh_status
+  usb_hcd_resume_root_hub
+  usb_hcd_unlink_urb_from_ep
   usb_ifnum_to_if
   usb_interrupt_msg
   usb_intf_get_dma_device
@@ -2861,27 +2947,51 @@
   usbnet_write_cmd
   usbnet_write_cmd_async
   usbnet_write_cmd_nopm
+  usb_poison_urb
   usb_power_delivery_register_capabilities
   usb_power_delivery_unregister
   usb_power_delivery_unregister_capabilities
   usb_put_dev
+  usb_put_function
+  usb_put_function_instance
+  usb_put_hcd
   usb_put_intf
   usb_queue_reset_device
+  usb_register_dev
   usb_register_driver
+  usb_remove_hcd
   usb_reset_device
+  usb_role_switch_get_drvdata
   usb_role_switch_put
+  usb_role_switch_register
   usb_role_switch_set_role
+  usb_role_switch_unregister
   usb_scuttle_anchored_urbs
+  usb_serial_deregister_drivers
+  usb_serial_generic_close
+  usb_serial_generic_get_icount
+  usb_serial_generic_open
+  usb_serial_generic_resume
+  usb_serial_generic_throttle
+  usb_serial_generic_tiocmiwait
+  usb_serial_generic_unthrottle
+  usb_serial_handle_dcd_change
+  usb_serial_port_softint
+  __usb_serial_register_drivers
   usb_set_interface
+  usb_speed_string
+  usb_string_ids_tab
   usb_submit_urb
   usb_unanchor_urb
   usb_unlink_urb
+  usb_unpoison_urb
   __usecs_to_jiffies
   USER_PTR_MAX
   usleep_range_state
   utf16s_to_utf8s
   utf8s_to_utf16s
   uuid_is_valid
+  uuid_null
   __v4l2_async_nf_add_fwnode_remote
   v4l2_async_nf_cleanup
   v4l2_async_nf_init
