@@ -18,13 +18,16 @@
   acpi_device_hid
   acpi_device_set_power
   acpi_device_update_power
+  acpi_dev_install_notify_handler
   acpi_dev_is_video_device
   acpi_dev_present
   acpi_dev_remove_driver_gpios
+  acpi_dev_remove_notify_handler
   acpi_disabled
   acpi_evaluate_dsm
   acpi_evaluate_integer
   acpi_evaluate_object
+  acpi_evaluation_failure_warn
   acpi_execute_simple_method
   acpi_extract_package
   acpi_fetch_acpi_dev
@@ -162,12 +165,15 @@
   component_add_typed
   component_del
   __cond_resched_lock
+  configfs_register_default_group
   configfs_register_subsystem
+  configfs_unregister_default_group
   configfs_unregister_subsystem
   config_group_find_item
   config_group_init
   config_group_init_type_name
   config_item_put
+  config_item_set_name
   __const_udelay
   consume_skb
   _copy_from_iter
@@ -286,6 +292,10 @@
   devm_gpiod_get
   devm_gpiod_get_index
   devm_gpiod_get_optional
+  devm_iio_device_alloc
+  __devm_iio_device_register
+  __devm_iio_trigger_alloc
+  devm_iio_trigger_register
   devm_input_allocate_device
   devm_ioremap
   devm_ioremap_resource
@@ -302,7 +312,10 @@
   devm_pinctrl_put
   devm_platform_ioremap_resource
   __devm_regmap_init
+  __devm_regmap_init_i2c
   devm_regulator_bulk_get
+  devm_regulator_bulk_get_enable
+  devm_regulator_get
   devm_release_action
   devm_remove_action_nowarn
   devm_request_threaded_irq
@@ -796,6 +809,7 @@
   freezing_slow_path
   fwnode_handle_get
   fwnode_irq_get_byname
+  fwnode_property_match_property_string
   fwnode_property_match_string
   fwnode_property_read_u8_array
   generic_file_llseek
@@ -904,6 +918,7 @@
   i2c_add_adapter
   i2c_add_numbered_adapter
   i2c_bus_type
+  i2c_client_get_device_id
   i2c_del_adapter
   i2c_del_driver
   i2c_for_each_dev
@@ -934,6 +949,33 @@
   idr_get_next
   idr_remove
   idr_replace
+  iio_alloc_pollfunc
+  iio_buffer_enabled
+  iio_buffer_init
+  iio_buffer_put
+  iio_bus_type
+  iio_dealloc_pollfunc
+  iio_device_attach_buffer
+  iio_device_get_clock
+  iio_device_id
+  iio_device_set_clock
+  __iio_dev_mode_lock
+  __iio_dev_mode_unlock
+  iio_format_value
+  iio_get_acpi_device_name_and_data
+  iio_get_time_ns
+  iio_pollfunc_store_time
+  iio_push_event
+  iio_push_to_buffers
+  iio_str_to_fixpoint
+  __iio_trigger_alloc
+  iio_trigger_free
+  iio_trigger_notify_done
+  iio_trigger_poll
+  iio_trigger_poll_nested
+  iio_trigger_register
+  iio_trigger_unregister
+  iio_trigger_using_own
   init_net
   __init_rwsem
   init_srcu_struct_generic
@@ -986,6 +1028,7 @@
   irq_set_chip_data
   irq_set_irq_wake
   irq_work_queue
+  irq_work_sync
   is_acpi_data_node
   is_acpi_device_node
   is_vmalloc_addr
@@ -995,8 +1038,10 @@
   key_put
   __kfifo_alloc_node
   __kfifo_free
+  __kfifo_from_user
   __kfifo_in
   __kfifo_out
+  __kfifo_to_user
   kfree
   kfree_const
   kfree_sensitive
@@ -1340,6 +1385,7 @@
   regmap_bulk_read
   regmap_bulk_write
   regmap_exit
+  regmap_get_device
   __regmap_init
   regmap_multi_reg_write
   regmap_raw_read
@@ -1351,6 +1397,8 @@
   regmap_write
   regulator_bulk_disable
   regulator_bulk_enable
+  regulator_disable
+  regulator_enable
   regulator_set_load
   release_firmware
   __release_region
@@ -1548,6 +1596,7 @@
   __tracepoint_read_msr
   __tracepoint_sched_set_state_tp
   tracepoint_srcu
+  trace_print_symbols_seq
   trace_raw_output_prep
   __trace_set_current_state
   __trace_trigger_soft_disabled
