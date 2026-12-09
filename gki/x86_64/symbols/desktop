@@ -3,18 +3,22 @@
   acpi_bus_generate_netlink_event
   acpi_bus_get_status
   acpi_check_dsm
+  acpi_dev_add_driver_gpios
   acpi_dev_for_each_child
   acpi_dev_found
   acpi_dev_free_resource_list
   acpi_dev_get_pci_dev
   acpi_dev_get_property
   acpi_dev_get_resources
+  acpi_dev_gpio_irq_wake_get_by
+  acpi_device_fix_up_power
   acpi_device_fix_up_power_children
   acpi_device_hid
   acpi_device_set_power
   acpi_device_update_power
   acpi_dev_is_video_device
   acpi_dev_present
+  acpi_dev_remove_driver_gpios
   acpi_disabled
   acpi_evaluate_dsm
   acpi_evaluate_integer
@@ -34,6 +38,7 @@
   acpi_install_notify_handler
   acpi_is_video_device
   acpi_match_device
+  acpi_match_device_ids
   acpi_notifier_call_chain
   acpi_osi_is_win8
   acpi_os_map_iomem
@@ -81,6 +86,8 @@
   __bitmap_weighted_or
   bitmap_zalloc
   bit_wait_timeout
+  blocking_notifier_chain_register
+  blocking_notifier_chain_unregister
   boot_cpu_data
   bpf_trace_run1
   bpf_trace_run2
@@ -173,6 +180,7 @@
   __cpu_online_mask
   __cpu_possible_mask
   crc16
+  crc32_le
   crypto_ahash_digest
   crypto_ahash_export
   crypto_ahash_finup
@@ -237,6 +245,7 @@
   device_link_remove
   device_property_present
   device_property_read_bool
+  device_property_read_string
   device_property_read_string_array
   device_property_read_u32_array
   device_property_read_u8_array
@@ -267,6 +276,7 @@
   devm_gpiod_get
   devm_gpiod_get_index
   devm_gpiod_get_optional
+  devm_input_allocate_device
   devm_ioremap
   devm_ioremap_resource
   devm_ioremap_wc
@@ -276,6 +286,7 @@
   devm_kmemdup
   devm_krealloc
   devm_kstrdup
+  devm_led_classdev_register_ext
   devm_memremap
   devm_pinctrl_get
   devm_pinctrl_put
@@ -285,6 +296,8 @@
   devm_remove_action_nowarn
   devm_request_threaded_irq
   _dev_notice
+  dev_pm_clear_wake_irq
+  dev_pm_set_dedicated_wake_irq
   devres_open_group
   devres_release_group
   dev_set_name
@@ -332,6 +345,7 @@
   dmam_alloc_attrs
   dma_map_page_attrs
   dma_map_resource
+  dma_map_sg_attrs
   dma_map_sgtable
   dma_max_mapping_size
   dma_pool_alloc
@@ -361,6 +375,7 @@
   dmi_walk
   do_trace_read_msr
   do_wait_intr
+  down
   downgrade_write
   down_read
   down_read_interruptible
@@ -594,6 +609,7 @@
   drm_helper_probe_detect
   drm_helper_probe_single_connector_modes
   drm_ioctl
+  drm_is_panel_follower
   drm_kms_helper_connector_hotplug_event
   drm_kms_helper_hotplug_event
   drm_kms_helper_poll_disable
@@ -657,9 +673,11 @@
   drm_object_property_set_value
   drm_open
   drm_panel_add
+  drm_panel_add_follower
   drm_panel_bridge_set_orientation
   drm_panel_prepare
   drm_panel_remove
+  drm_panel_remove_follower
   drm_panel_unprepare
   drm_plane_add_size_hints_property
   drm_plane_cleanup
@@ -729,6 +747,7 @@
   drm_vblank_work_schedule
   drm_vma_node_allow
   drm_vma_node_revoke
+  dummy_irq_chip
   dump_stack
   dw8250_do_set_termios
   dw8250_setup_port
@@ -741,6 +760,7 @@
   extract_iter_to_sg
   fasync_helper
   _find_first_bit
+  _find_first_zero_bit
   _find_last_bit
   _find_next_bit
   _find_next_or_bit
@@ -764,6 +784,7 @@
   fwnode_property_read_u8_array
   generic_file_llseek
   generic_file_llseek_size
+  generic_handle_irq
   generic_handle_irq_safe
   gen_pool_add_owner
   gen_pool_alloc_algo_owner
@@ -830,9 +851,27 @@
   hdmi_vendor_infoframe_check
   hid_add_device
   hid_allocate_device
+  hid_alloc_report_buf
   hid_destroy_device
+  hid_driver_reset_resume
+  hid_driver_suspend
+  hid_field_extract
+  hid_find_field
+  hid_hw_close
+  hid_hw_open
+  hid_hw_output_report
+  hid_hw_raw_request
+  hid_hw_start
+  hid_hw_stop
   hid_input_report
+  hid_is_usb
+  hid_open_report
+  hid_output_report
   hid_parse_report
+  __hid_register_driver
+  hid_report_raw_event
+  hid_safe_input_report
+  hid_unregister_driver
   hmm_range_fault
   hmm_range_fault_unlocked_timeout
   hrtimer_cancel
@@ -852,6 +891,7 @@
   i2c_new_client_device
   i2c_put_adapter
   i2c_register_driver
+  i2c_smbus_read_byte
   __i2c_transfer
   i2c_transfer
   i2c_transfer_buffer_flags
@@ -880,6 +920,7 @@
   input_event
   input_free_device
   input_register_device
+  input_set_capability
   input_unregister_device
   intel_graphics_stolen_res
   interval_tree_insert
@@ -902,9 +943,14 @@
   iowrite32be
   iowrite8
   __irq_alloc_descs
+  irq_create_mapping_affinity
+  irq_dispose_mapping
+  irq_domain_instantiate
+  irq_domain_remove
   irq_free_descs
   irq_get_irq_data
   irq_modify_status
+  __irq_resolve_mapping
   irq_set_chip_and_handler_name
   irq_set_chip_data
   irq_set_irq_wake
@@ -1026,6 +1072,7 @@
   module_put
   __msecs_to_jiffies
   msleep
+  msleep_interruptible
   mtree_load
   mutex_init_generic
   mutex_is_locked
@@ -1106,10 +1153,13 @@
   pcim_enable_device
   pcim_iomap
   pcim_iomap_region
+  pcim_iomap_regions
+  pcim_iomap_table
   pci_msix_vec_count
   pci_num_vf
   pci_pme_capable
   pci_pr3_present
+  pci_prepare_to_sleep
   pci_read_config_byte
   pci_read_config_dword
   pci_read_config_word
@@ -1119,6 +1169,7 @@
   pci_rebar_size_supported
   pci_rebar_size_to_bytes
   __pci_register_driver
+  pci_reset_function
   pci_resize_resource
   pci_restore_state
   pci_save_state
@@ -1310,9 +1361,13 @@
   set_pages_array_wc
   sg_alloc_table
   sg_alloc_table_from_pages_segment
+  sg_copy_from_buffer
+  sg_copy_to_buffer
   sg_free_table
   sg_init_one
   sg_init_table
+  sgl_alloc
+  sgl_free
   __sg_page_iter_next
   __sg_page_iter_start
   shrinker_alloc
@@ -1532,6 +1587,7 @@
   unregister_reboot_notifier
   unregister_sysctl_table
   unregister_virtio_driver
+  up
   up_read
   up_write
   usb_alloc_coherent
@@ -1582,6 +1638,7 @@
   virtqueue_detach_unused_buf
   virtqueue_get_buf
   virtqueue_kick
+  vivaldi_function_row_physmap_show
   vmalloc_noprof
   vmalloc_to_page
   vmap
