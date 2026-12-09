@@ -92,6 +92,8 @@
   devm_acpi_install_notify_handler
   __devm_add_action
   devm_kmalloc
+  __devm_regmap_init
+  _dev_warn
   dmi_check_system
   dmi_get_system_info
   dmi_name_in_vendors
@@ -103,6 +105,7 @@
   __folio_put
   __fortify_panic
   __free_pages
+  get_device
   get_random_bytes
   hrtimer_cancel
   hrtimer_cb_get_time
@@ -133,6 +136,7 @@
   kmemdup_noprof
   kstrtouint
   kstrtoull
+  ktime_get
   kvfree
   __list_add_valid_or_report
   __list_del_entry_valid_or_report
@@ -183,9 +187,26 @@
   rdmsr_safe_regs_on_cpu
   refcount_warn_saturate
   __ref_stack_chk_guard
+  regcache_cache_bypass
+  regcache_cache_only
+  regcache_drop_region
+  regcache_mark_dirty
+  regcache_reg_cached
+  regcache_sync
   __register_chrdev
   register_pm_notifier
   register_sysctl_sz
+  regmap_bulk_read
+  regmap_bulk_write
+  regmap_exit
+  __regmap_init
+  regmap_multi_reg_write
+  regmap_raw_read
+  regmap_raw_write
+  regmap_read
+  regmap_read_bypassed
+  regmap_register_patch
+  regmap_write
   release_sock
   remove_wait_queue
   __request_module
@@ -244,12 +265,14 @@
   thermal_cooling_device_unregister
   timer_init_key
   try_module_get
+  __udelay
   unpin_user_page
   __unregister_chrdev
   unregister_pm_notifier
   unregister_sysctl_table
   up_read
   up_write
+  usleep_range_state
   validate_usercopy_range
   vfree
   vmalloc_noprof
