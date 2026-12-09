@@ -22,6 +22,7 @@
   acpi_extract_package
   acpi_fetch_acpi_dev
   acpi_format_exception
+  acpi_gbl_FADT
   acpi_get_handle
   acpi_get_local_u64_address
   acpi_get_table
@@ -41,6 +42,7 @@
   acpi_video_backlight_string
   acpi_walk_namespace
   add_taint
+  add_uevent_var
   add_wait_queue
   alloc_chrdev_region
   alloc_pages_node_noprof
@@ -48,6 +50,8 @@
   alloc_workqueue_noprof
   arc4_crypt
   arc4_setkey
+  atomic_notifier_chain_register
+  atomic_notifier_chain_unregister
   __auxiliary_driver_register
   auxiliary_driver_unregister
   backlight_device_register
@@ -65,6 +69,9 @@
   bt_to_errno
   bt_warn
   bt_warn_ratelimited
+  bus_for_each_dev
+  bus_register
+  bus_unregister
   cancel_delayed_work
   cancel_delayed_work_sync
   cancel_work
@@ -132,6 +139,7 @@
   debugfs_create_file_full
   debugfs_create_u32
   debugfs_create_u8
+  debugfs_create_x32
   debugfs_lookup_and_remove
   debugfs_remove
   default_llseek
@@ -157,6 +165,7 @@
   device_property_read_string_array
   device_property_read_u32_array
   device_property_read_u8_array
+  device_register
   device_release_driver
   device_reprobe
   device_set_wakeup_capable
@@ -177,6 +186,7 @@
   devm_gpiod_get_optional
   devm_ioremap
   devm_ioremap_resource
+  devm_kasprintf
   devm_kfree
   devm_kmalloc
   devm_kmemdup
@@ -210,17 +220,21 @@
   down_read
   down_write
   drain_workqueue
+  driver_register
   driver_unregister
   dump_stack
   dw8250_do_set_termios
   dw8250_setup_port
   efi
   efi_tpm_final_log_size
+  efivars_register
+  efivars_unregister
   enable_irq
   enable_work
   extract_iter_to_sg
   fasync_helper
   finish_wait
+  firmware_kobj
   firmware_request_nowarn
   flush_delayed_work
   flush_work
@@ -339,8 +353,15 @@
   kmalloc_caches
   __kmalloc_large_noprof
   __kmalloc_noprof
+  kmem_cache_alloc_noprof
+  __kmem_cache_create_args
+  kmem_cache_destroy
+  kmem_cache_free
   kmemdup_noprof
+  kobject_create_and_add
+  kobject_put
   kobject_uevent
+  kstrdup
   kstrndup
   kstrtobool_from_user
   kstrtouint
@@ -353,6 +374,8 @@
   ktime_get_mono_fast_ns
   ktime_get_real_ts64
   ktime_get_with_offset
+  kunit_hooks
+  kunit_running
   kvfree
   kvfree_call_rcu
   __kvmalloc_node_noprof
@@ -368,6 +391,7 @@
   memdup_user
   __memmove
   memmove
+  memory_read_from_buffer
   memremap
   memscan
   __memset
@@ -407,6 +431,7 @@
   of_reserved_mem_region_to_resource
   out_of_line_wait_on_bit_timeout
   page_offset_base
+  panic_notifier_list
   param_ops_bool
   param_ops_int
   param_ops_string
@@ -435,6 +460,7 @@
   __percpu_down_read
   __per_cpu_offset
   __percpu_up_read
+  phys_base
   platform_device_register_full
   platform_device_unregister
   __platform_driver_register
@@ -505,8 +531,11 @@
   regcache_mark_dirty
   regcache_reg_cached
   regcache_sync
+  region_intersects
   __register_chrdev
+  register_die_notifier
   register_pm_notifier
+  register_reboot_notifier
   register_sysctl_sz
   __register_virtio_driver
   regmap_bulk_read
@@ -519,6 +548,7 @@
   regmap_read
   regmap_read_bypassed
   regmap_register_patch
+  regmap_update_bits_base
   regmap_write
   regulator_bulk_disable
   regulator_bulk_enable
@@ -634,13 +664,17 @@
   synchronize_rcu
   synchronize_srcu
   sysctl_vals
+  sysfs_create_bin_file
   sysfs_create_file_ns
+  sysfs_create_files
   sysfs_create_group
   sysfs_create_link
   sysfs_emit
   sysfs_emit_at
   sysfs_notify
+  sysfs_remove_bin_file
   sysfs_remove_file_ns
+  sysfs_remove_files
   sysfs_remove_group
   sysfs_remove_link
   system_percpu_wq
@@ -664,12 +698,15 @@
   tty_unregister_ldisc
   tty_unthrottle
   uart_read_port_properties
+  ucs2_strnlen
   __udelay
   unlock_page
   unpin_user_page
   __unregister_chrdev
   unregister_chrdev_region
+  unregister_die_notifier
   unregister_pm_notifier
+  unregister_reboot_notifier
   unregister_sysctl_table
   unregister_virtio_driver
   up_read
