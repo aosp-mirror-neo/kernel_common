@@ -78,6 +78,11 @@
   acpi_os_unmap_iomem
   acpi_os_write_port
   acpi_pm_wakeup_event
+  acpi_processor_get_bios_limit
+  acpi_processor_notify_smm
+  acpi_processor_preregister_performance
+  acpi_processor_register_performance
+  acpi_processor_unregister_performance
   acpi_put_table
   acpi_quirk_skip_acpi_ac_and_battery
   acpi_register_gsi
@@ -86,6 +91,7 @@
   acpi_remove_notify_handler
   acpi_run_osc
   acpi_spi_count_resources
+  acpi_storage_d3
   acpi_target_system_state
   acpi_unregister_gsi
   acpi_video_backlight_string
@@ -105,9 +111,14 @@
   alloc_pages_node_noprof
   __alloc_skb
   alloc_workqueue_noprof
+  amd_get_boost_ratio_numerator
   anon_inode_getfd
   arc4_crypt
   arc4_setkey
+  arch_set_max_freq_ratio
+  async_schedule_node_domain
+  async_synchronize_full_domain
+  atomic_dec_and_lock
   atomic_notifier_chain_register
   atomic_notifier_chain_unregister
   autoremove_wake_function
@@ -120,11 +131,28 @@
   backlight_device_unregister
   backlight_force_update
   baswap
+  _bcd2bin
   bcmp
+  bdev_disk_changed
+  bdev_end_io_acct
+  bdev_getblk
+  bdev_rw_virt
+  bdev_start_io_acct
   bdi_alloc
   bdi_put
   bdi_register
   bdi_unregister
+  __bh_read
+  __bh_read_batch
+  bh_uptodate_or_lock
+  _bin2bcd
+  __bio_add_page
+  bio_associate_blkg
+  bio_endio
+  bio_init
+  bio_kmalloc
+  bio_split_to_limits
+  bio_uninit
   __bitmap_and
   __bitmap_andnot
   __bitmap_clear
@@ -139,9 +167,77 @@
   __bitmap_weighted_or
   bitmap_zalloc
   bit_wait_timeout
+  __blk_alloc_disk
+  blkdev_compat_ptr_ioctl
+  blkdev_issue_flush
+  blkdev_issue_zeroout
+  blk_dump_rq_flags
+  blk_execute_rq
+  blk_execute_rq_nowait
+  blk_freeze_queue_start
+  blk_freeze_queue_start_non_owner
+  blk_mark_disk_dead
+  __blk_mq_alloc_disk
+  blk_mq_alloc_disk_for_queue
+  blk_mq_alloc_queue
+  blk_mq_alloc_request
+  blk_mq_alloc_request_hctx
+  blk_mq_alloc_tag_set
+  blk_mq_complete_request
+  blk_mq_complete_request_remote
+  blk_mq_delay_kick_requeue_list
+  blk_mq_destroy_queue
+  blk_mq_end_request
+  blk_mq_end_request_batch
+  blk_mq_free_request
+  blk_mq_free_tag_set
+  blk_mq_freeze_queue_nomemsave
+  blk_mq_freeze_queue_wait
+  blk_mq_freeze_queue_wait_timeout
+  blk_mq_map_hw_queues
+  blk_mq_map_queues
+  blk_mq_num_possible_queues
+  blk_mq_quiesce_queue
+  blk_mq_quiesce_tagset
+  blk_mq_requeue_request
+  blk_mq_start_request
+  blk_mq_tagset_busy_iter
+  blk_mq_tagset_wait_completed_request
+  blk_mq_unfreeze_queue_nomemrestore
+  blk_mq_unfreeze_queue_non_owner
+  blk_mq_unquiesce_queue
+  blk_mq_unquiesce_tagset
+  blk_mq_update_nr_hw_queues
+  blk_mq_wait_quiesce_done
+  blk_op_str
+  blk_pm_runtime_init
+  blk_put_queue
+  blk_queue_rq_timeout
+  blk_revalidate_disk_zones
+  blk_rq_dma_map_iter_next
+  blk_rq_dma_map_iter_start
+  blk_rq_is_poll
+  blk_rq_map_kern
+  blk_rq_map_user
+  blk_rq_map_user_io
+  blk_rq_map_user_iov
+  blk_rq_poll
+  blk_rq_unmap_user
+  blk_set_stacking_limits
+  blk_status_to_errno
+  blk_steal_bios
+  blk_sync_queue
+  block_commit_write
+  __blockdev_direct_IO
+  block_dirty_folio
   blocking_notifier_call_chain
   blocking_notifier_chain_register
   blocking_notifier_chain_unregister
+  block_invalidate_folio
+  block_read_full_folio
+  block_truncate_page
+  __block_write_begin
+  block_write_begin
   boot_cpu_data
   bpf_dispatcher_xdp_func
   bpf_master_redirect_enabled_key
@@ -155,6 +251,8 @@
   bpf_trace_run6
   bpf_trace_run7
   bpf_warn_invalid_xdp_action
+  __bread_gfp
+  __brelse
   bridge_tunnel_header
   bsearch
   btbcm_set_bdaddr
@@ -165,6 +263,7 @@
   bt_to_errno
   bt_warn
   bt_warn_ratelimited
+  buffer_migrate_folio
   build_skb
   bus_find_device
   bus_for_each_dev
@@ -234,9 +333,13 @@
   cfg80211_vendor_cmd_reply
   __check_object_size
   check_signature
+  class_create
+  class_destroy
   class_register
   class_unregister
   cleanup_srcu_struct
+  clear_inode
+  clear_nlink
   __clear_pages_unrolled
   clflush_cache_range
   clkdev_create
@@ -289,16 +392,32 @@
   config_item_set_name
   __const_udelay
   consume_skb
+  cont_write_begin
   _copy_from_iter
   _copy_from_user
   __copy_overflow
   copy_page
   _copy_to_iter
   _copy_to_user
+  cppc_get_dmi_max_khz
+  cppc_get_perf_caps
+  cpu_bit_bitmap
+  cpu_core_map
   cpu_die_map
+  cpufreq_cpu_get
+  cpufreq_cpu_get_raw
+  cpufreq_cpu_put
+  cpufreq_generic_frequency_table_verify
+  cpufreq_get_current_driver
+  cpufreq_register_driver
+  cpufreq_register_notifier
+  cpufreq_show_cpus
+  cpufreq_unregister_driver
+  cpufreq_unregister_notifier
   __cpuhp_remove_state
   __cpuhp_setup_state
   cpu_info
+  cpu_khz
   cpu_latency_qos_add_request
   cpu_latency_qos_remove_request
   cpu_latency_qos_request_active
@@ -306,6 +425,10 @@
   cpu_number
   __cpu_online_mask
   __cpu_possible_mask
+  __cpu_present_mask
+  cpu_sibling_map
+  cpus_read_lock
+  cpus_read_unlock
   cpu_subsys
   crc16
   crc32_le
@@ -356,6 +479,7 @@
   default_llseek
   default_wake_function
   delayed_work_timer_fn
+  del_gendisk
   destroy_workqueue
   dev_addr_mod
   dev_alloc_name
@@ -377,6 +501,7 @@
   dev_get_stats
   dev_get_tstats64
   device_add
+  device_add_disk
   device_add_software_node
   device_attach
   device_bind_driver
@@ -408,6 +533,7 @@
   device_release_driver
   device_remove_bin_file
   device_remove_file
+  device_remove_file_self
   device_remove_software_node
   device_reprobe
   device_set_node
@@ -443,6 +569,7 @@
   devm_gpiod_get
   devm_gpiod_get_index
   devm_gpiod_get_optional
+  devm_i2c_new_dummy_device
   devm_iio_device_alloc
   __devm_iio_device_register
   __devm_iio_trigger_alloc
@@ -464,7 +591,9 @@
   devm_krealloc
   devm_kstrdup
   devm_kstrdup_const
+  devm_led_classdev_multicolor_register_ext
   devm_led_classdev_register_ext
+  devm_led_trigger_register
   devm_mdiobus_alloc_size
   __devm_mdiobus_register
   devm_memremap
@@ -479,6 +608,7 @@
   devm_platform_profile_register
   devm_pm_runtime_enable
   devm_pm_set_wake_irq
+  devm_power_supply_register
   devm_regmap_add_irq_chip
   __devm_regmap_init
   __devm_regmap_init_i2c
@@ -493,11 +623,15 @@
   devm_remove_action_nowarn
   __devm_request_region
   devm_request_threaded_irq
+  devm_rtc_allocate_device
+  __devm_rtc_register_device
   devm_snd_soc_register_card
   devm_snd_soc_register_component
   __devm_spi_alloc_controller
   devm_spi_mem_dirmap_create
   devm_spi_register_controller
+  devm_thermal_cooling_device_register
+  devm_thermal_of_zone_register
   __devm_v4l2_sensor_clk_get
   _dev_notice
   dev_open
@@ -506,6 +640,7 @@
   dev_pm_domain_set
   dev_pm_qos_expose_latency_tolerance
   dev_pm_qos_hide_latency_tolerance
+  dev_pm_qos_update_user_latency_tolerance
   dev_pm_set_dedicated_wake_irq
   _dev_printk
   __dev_queue_xmit
@@ -521,13 +656,25 @@
   dev_trans_start
   dev_valid_name
   _dev_warn
+  d_instantiate
+  d_instantiate_new
+  dirty_writeback_interval
   disable_delayed_work
   disable_delayed_work_sync
   disable_irq
   disable_irq_nosync
   disable_work
   disable_work_sync
+  discard_new_inode
+  disk_check_media_change
+  disk_live
+  disk_report_zone
+  disk_uevent
   dma_alloc_attrs
+  dma_alloc_noncontiguous
+  dma_async_device_register
+  dma_async_device_unregister
+  dma_async_tx_descriptor_init
   dma_buf_attach
   dma_buf_detach
   dma_buf_dynamic_attach
@@ -542,6 +689,7 @@
   dma_buf_unmap_attachment_unlocked
   dma_buf_vmap_unlocked
   dma_buf_vunmap_unlocked
+  dm_accept_partial_bio
   dma_fence_add_callback
   dma_fence_array_alloc
   dma_fence_array_create
@@ -563,11 +711,19 @@
   dma_fence_wait_any_timeout
   dma_fence_wait_timeout
   dma_free_attrs
+  dma_free_noncontiguous
+  dma_get_merge_boundary
+  dma_heap_add
+  dma_heap_get_dev
+  dma_heap_get_drvdata
+  dma_heap_get_name
+  dma_iova_destroy
   dma_iova_free
   dma_iova_link
   dma_iova_sync
   dma_iova_try_alloc
   dma_iova_unlink
+  d_make_root
   dmam_alloc_attrs
   dma_map_page_attrs
   dma_map_resource
@@ -576,6 +732,9 @@
   dma_max_mapping_size
   dmam_free_coherent
   dmam_pool_create
+  dma_need_unmap
+  dma_opt_mapping_size
+  dma_pci_p2pdma_supported
   dma_pool_alloc
   dma_pool_create_node
   dma_pool_destroy
@@ -596,12 +755,15 @@
   dma_resv_wait_timeout
   dma_set_coherent_mask
   dma_set_mask
+  __dma_sync_sg_for_cpu
   __dma_sync_sg_for_device
   __dma_sync_single_for_cpu
   __dma_sync_single_for_device
   dma_unmap_page_attrs
+  dma_unmap_phys
   dma_unmap_resource
   dma_unmap_sg_attrs
+  dm_get_device
   dmi_check_system
   dmi_find_device
   dmi_first_match
@@ -612,6 +774,19 @@
   dmi_memdev_type
   dmi_name_in_vendors
   dmi_walk
+  dm_per_bio_data
+  dm_put_device
+  dm_read_arg
+  dm_read_arg_group
+  dm_register_target
+  dm_report_zones
+  dm_shift_arg
+  dm_table_get_mode
+  dm_unregister_target
+  d_obtain_alias
+  do_dw_dma_disable
+  do_dw_dma_enable
+  dotdot_name
   do_trace_netlink_extack
   do_trace_read_msr
   do_trace_write_msr
@@ -627,6 +802,7 @@
   down_write
   down_write_killable
   down_write_trylock
+  d_parent_ino
   dpcm_end_walk_at_be
   dput
   dql_completed
@@ -997,19 +1173,28 @@
   drm_vblank_work_schedule
   drm_vma_node_allow
   drm_vma_node_revoke
+  drop_nlink
+  d_splice_alias
   dst_cache_destroy
   dst_cache_get_ip4
   dst_cache_init
   dst_cache_set_ip4
   dst_release
+  d_tmpfile
   dummy_irq_chip
   dump_stack
   dw8250_do_set_termios
   dw8250_setup_port
+  dw_dma_acpi_controller_free
+  dw_dma_acpi_controller_register
+  dw_dma_filter
+  dw_dma_probe
+  dw_dma_remove
   efi
   efi_tpm_final_log_size
   efivars_register
   efivars_unregister
+  emergency_restart
   enable_delayed_work
   enable_irq
   enable_work
@@ -1037,6 +1222,16 @@
   eth_validate_addr
   extract_iter_to_sg
   fasync_helper
+  fileattr_fill_flags
+  filemap_dontcache_kick_writeback
+  filemap_fault
+  filemap_fdatawrite
+  __filemap_get_folio_mpol
+  filemap_map_pages
+  filemap_splice_read
+  filemap_write_and_wait_range
+  file_update_time
+  file_write_and_wait_range
   _find_first_bit
   _find_first_zero_bit
   find_iova
@@ -1044,7 +1239,9 @@
   _find_next_bit
   _find_next_or_bit
   _find_next_zero_bit
+  find_pid_ns
   find_vma_intersection
+  finish_open
   finish_wait
   firmware_kobj
   firmware_request_nowarn
@@ -1057,7 +1254,13 @@
   flush_delayed_work
   flush_work
   __flush_workqueue
+  folio_end_read
+  __folio_lock
+  folio_mark_dirty
   __folio_put
+  folio_unlock
+  folio_wait_stable
+  for_each_kernel_tracepoint
   for_each_thermal_trip
   __fortify_panic
   fput
@@ -1077,6 +1280,13 @@
   fsg_common_set_num_buffers
   fsg_common_set_sysfs
   fsg_config_from_params
+  fs_param_is_enum
+  fs_param_is_gid
+  fs_param_is_string
+  fs_param_is_u32
+  fs_param_is_uid
+  __fs_parse
+  full_name_hash
   fwnode_create_software_node
   fwnode_find_reference
   fwnode_get_child_node_count
@@ -1104,13 +1314,27 @@
   fwnode_typec_switch_get
   fwnode_usb_role_switch_get
   gcd
+  generic_block_bmap
+  generic_cont_expand_simple
   generic_file_llseek
   generic_file_llseek_size
+  generic_file_mmap_prepare
+  generic_file_open
+  generic_file_read_iter
+  __generic_file_write_iter
+  generic_file_write_iter
+  generic_fillattr
   generic_handle_domain_irq
   generic_handle_irq
   generic_handle_irq_safe
+  generic_llseek_cookie
   generic_mii_ioctl
+  generic_read_dir
+  generic_ro_fops
+  generic_setlease
   generic_shutdown_super
+  generic_write_checks
+  generic_write_end
   genlmsg_put
   genl_notify
   genl_register_family
@@ -1145,7 +1369,9 @@
   get_pid_task
   get_random_bytes
   get_random_u32
+  get_random_u64
   get_random_u8
+  get_tree_bdev
   __get_user_1
   __get_user_4
   __get_user_8
@@ -1297,6 +1523,7 @@
   i2c_smbus_read_byte
   i2c_smbus_read_byte_data
   i2c_smbus_read_i2c_block_data
+  i2c_smbus_read_word_data
   i2c_smbus_write_byte_data
   i2c_smbus_write_i2c_block_data
   i2c_smbus_write_word_data
@@ -1311,6 +1538,8 @@
   ida_alloc_range
   ida_destroy
   ida_free
+  idma32_dma_probe
+  idma32_dma_remove
   idr_alloc
   idr_destroy
   idr_find
@@ -1438,6 +1667,10 @@
   ieee80211_vif_nan_started
   ieee80211_vif_to_wdev
   ieee80211_wake_queues
+  iget5_locked
+  iget_failed
+  iget_locked
+  ihold
   iio_alloc_pollfunc
   iio_buffer_enabled
   iio_buffer_init
@@ -1466,9 +1699,12 @@
   iio_trigger_unregister
   iio_trigger_using_own
   in6_dev_finish_destroy
+  inc_nlink
   init_iova_domain
   init_net
+  init_pid_ns
   __init_rwsem
+  init_special_inode
   init_srcu_struct_generic
   __init_swait_queue_head
   init_user_ns
@@ -1476,6 +1712,19 @@
   init_wait_entry
   __init_waitqueue_head
   init_wait_var_entry
+  inode_add_bytes
+  inode_dio_wait
+  inode_init_once
+  inode_init_owner
+  inode_maybe_inc_iversion
+  inode_nohighmem
+  inode_permission
+  inode_query_iversion
+  inode_set_bytes
+  inode_set_ctime_current
+  inode_set_ctime_to_ts
+  inode_set_flags
+  inode_sub_bytes
   input_alloc_absinfo
   input_allocate_device
   input_class
@@ -1503,6 +1752,8 @@
   input_unregister_device
   input_unregister_handle
   input_unregister_handler
+  __insert_inode_hash
+  insert_inode_locked
   intel_graphics_stolen_res
   intel_scu_ipc_dev_command_with_size
   intel_scu_ipc_dev_simple_command
@@ -1517,7 +1768,11 @@
   intlog10
   int_pow
   int_sqrt
+  invalidate_bdev
+  invalidate_inode_pages2_range
   iomem_resource
+  iommu_get_domain_for_dev
+  iommu_iova_to_phys
   ioport_resource
   ioread16
   ioread16_rep
@@ -1531,6 +1786,10 @@
   iosf_mbi_read
   iosf_mbi_write
   iounmap
+  __io_uring_cmd_do_in_task
+  __io_uring_cmd_done
+  io_uring_cmd_import_fixed
+  io_uring_cmd_import_fixed_vec
   iova_cache_get
   iova_cache_put
   iov_iter_kvec
@@ -1563,6 +1822,7 @@
   ip_tunnel_siocdevprivate
   ip_tunnel_xmit
   iptunnel_xmit
+  iput
   ipv4_mtu
   ipv4_redirect
   ipv4_update_pmtu
@@ -1589,13 +1849,18 @@
   irq_set_chip_and_handler_name
   irq_set_chip_data
   irq_set_irq_wake
+  irq_stat
   irq_work_queue
   irq_work_sync
   is_acpi_data_node
   is_acpi_device_node
+  is_bad_inode
   is_vmalloc_addr
+  iter_file_splice_write
   jiffies
   kasprintf
+  kblockd_schedule_work
+  kernel_restart
   kernel_sendmsg
   kernel_sock_shutdown
   key_put
@@ -1608,6 +1873,7 @@
   kfree
   kfree_const
   kfree_sensitive
+  kill_block_super
   kill_fasync
   __kmalloc_cache_node_noprof
   __kmalloc_cache_noprof
@@ -1616,6 +1882,7 @@
   __kmalloc_node_noprof
   __kmalloc_noprof
   kmalloc_size_roundup
+  kmem_cache_alloc_lru_noprof
   kmem_cache_alloc_noprof
   __kmem_cache_create_args
   kmem_cache_destroy
@@ -1667,6 +1934,7 @@
   ktime_get_mono_fast_ns
   ktime_get_raw
   ktime_get_raw_ts64
+  ktime_get_real_seconds
   ktime_get_real_ts64
   ktime_get_snapshot_id
   ktime_get_ts64
@@ -1683,14 +1951,19 @@
   led_add_lookup
   led_classdev_register_ext
   led_classdev_unregister
+  led_get_color_name
+  led_mc_calc_color_components
   led_remove_lookup
   led_trigger_event
   led_trigger_register_simple
   led_trigger_unregister_simple
   __list_add_valid_or_report
   __list_del_entry_valid_or_report
+  load_nls
+  load_nls_default
   __local_bh_enable_ip
   local_clock
+  __lock_buffer
   lockref_get
   lock_sock_nested
   logfc
@@ -1699,6 +1972,10 @@
   loops_per_jiffy
   lpit_read_residency_count_address
   macsec_pn_wrapped
+  make_bad_inode
+  mark_buffer_dirty
+  __mark_inode_dirty
+  mark_page_accessed
   match_string
   __max_dies_per_package
   __max_logical_packages
@@ -1724,6 +2001,29 @@
   media_entity_remote_pad_unique
   media_pad_remote_pad_first
   media_pad_remote_pad_unique
+  mei_cldev_disable
+  __mei_cldev_driver_register
+  mei_cldev_driver_unregister
+  mei_cldev_enable
+  mei_cldev_get_drvdata
+  mei_cldev_recv
+  mei_cldev_recv_timeout
+  mei_cldev_send
+  mei_cldev_send_gsc_command
+  mei_cldev_send_timeout
+  mei_cldev_set_drvdata
+  mei_deregister
+  mei_me_dev_init
+  mei_me_get_cfg
+  mei_me_irq_quick_handler
+  mei_me_irq_thread_handler
+  mei_me_polling_thread
+  mei_register
+  mei_restart
+  mei_start
+  mei_stop
+  mei_write_is_idle
+  mem_accounting
   mem_alloc_profiling_key
   memchr
   memchr_inv
@@ -1736,6 +2036,8 @@
   memmove
   memory_read_from_buffer
   mempool_alloc_noprof
+  mempool_create_node_noprof
+  mempool_destroy
   mempool_exit
   mempool_free
   mempool_init_noprof
@@ -1768,9 +2070,14 @@
   mipi_dsi_set_maximum_return_packet_size
   misc_deregister
   misc_register
+  mktime64
   __mmap_lock_do_trace_acquire_returned
   __mmap_lock_do_trace_released
   __mmap_lock_do_trace_start_locking
+  mmb_init
+  mmb_invalidate
+  mmb_mark_buffer_dirty
+  mmb_sync
   mmc_card_can_cmd23
   mmc_card_can_erase
   mmc_card_can_trim
@@ -1811,6 +2118,9 @@
   mod_timer
   __module_get
   module_put
+  mpage_readahead
+  mpage_read_folio
+  __mpage_writepages
   __msecs_to_jiffies
   msleep
   msleep_interruptible
@@ -1886,6 +2196,7 @@
   net_selftest
   net_selftest_get_count
   net_selftest_get_strings
+  new_inode
   nf_conntrack_destroy
   nf_nat_ipv6_register_fn
   nf_nat_ipv6_unregister_fn
@@ -1900,6 +2211,7 @@
   __nlmsg_put
   nonseekable_open
   noop_llseek
+  nop_mnt_idmap
   no_seek_end_llseek
   nr_cpu_ids
   nr_free_buffer_pages
@@ -1909,6 +2221,7 @@
   ns_to_timespec64
   n_tty_ioctl_helper
   __num_online_cpus
+  __num_possible_cpus
   nvmem_cell_put
   nvmem_cell_read
   nvmem_register
@@ -1921,6 +2234,8 @@
   of_device_get_match_data
   of_device_is_available
   of_device_is_compatible
+  of_dma_controller_free
+  of_dma_controller_register
   of_find_compatible_node
   of_find_property
   of_fwnode_ops
@@ -1952,19 +2267,28 @@
   of_reserved_mem_region_to_resource
   on_each_cpu_cond_mask
   out_of_line_wait_on_bit_timeout
+  overflowgid
   overflowuid
   p2sb_bar
+  pagecache_get_page
   __page_frag_cache_drain
   page_frag_free
+  page_get_link
   page_is_ram
   page_offset_base
   page_pool_alloc_frag
   page_pool_create
   page_pool_destroy
   page_pool_put_unrefed_netmem
+  page_symlink
+  page_symlink_inode_operations
+  panic
   panic_notifier_list
   param_array_ops
+  param_get_bool
   param_get_int
+  param_get_string
+  param_get_uint
   param_ops_bint
   param_ops_bool
   param_ops_byte
@@ -1974,13 +2298,20 @@
   param_ops_uint
   param_ops_ulong
   param_ops_ushort
+  param_set_bool
+  param_set_copystring
   param_set_int
+  param_set_uint
+  param_set_uint_minmax
   parse_int_array
   parse_int_array_user
   passthru_features_check
+  pci_add_dynid
   pci_alloc_irq_vectors
+  pci_alloc_irq_vectors_affinity
   pci_assign_resource
   pci_assign_unassigned_bus_resources
+  pcibios_resource_to_bus
   pci_bus_read_config_byte
   pci_bus_read_config_word
   pci_bus_resource_n
@@ -2003,6 +2334,7 @@
   pci_disable_msi
   pci_disable_msix
   pci_disable_sriov
+  pcie_aspm_enabled
   pcie_capability_clear_and_set_word_locked
   pcie_capability_clear_and_set_word_unlocked
   pcie_capability_read_word
@@ -2015,6 +2347,7 @@
   pci_enable_sriov
   pci_enable_wake
   pcie_print_link_status
+  pcie_reset_flr
   pcie_set_readrq
   pci_find_capability
   pci_find_ext_capability
@@ -2035,6 +2368,7 @@
   pci_iov_vf_bar_set_size
   pci_iov_virtfn_devfn
   pci_irq_vector
+  pci_load_saved_state
   pci_lock_rescan_remove
   pci_map_rom
   pci_match_id
@@ -2076,10 +2410,12 @@
   pci_set_master
   pci_set_mwi
   pci_set_power_state
+  pci_sriov_configure_simple
   pci_sriov_get_totalvfs
   pci_sriov_set_totalvfs
   pci_status_get_and_clear_errors
   pci_stop_and_remove_bus_device
+  pci_suspend_retains_context
   pci_try_reset_function
   pci_try_set_mwi
   pci_unlock_rescan_remove
@@ -2153,6 +2489,7 @@
   __phy_write_mmd
   phy_write_mmd
   phy_write_paged
+  pid_task
   pinconf_generic_dt_free_map
   pinconf_generic_dt_node_to_map
   pinctrl_dev_get_drvdata
@@ -2210,13 +2547,17 @@
   pnp_register_driver
   pnp_unregister_driver
   powercap_register_control_type
+  powercap_register_zone
   powercap_unregister_control_type
+  powercap_unregister_zone
   power_group_name
   power_supply_changed
   power_supply_get_drvdata
   power_supply_is_system_supplied
   power_supply_register
+  power_supply_register_extension
   power_supply_unregister
+  power_supply_unregister_extension
   ppp_channel_index
   ppp_input
   ppp_input_error
@@ -2233,7 +2574,9 @@
   _printk
   __printk_ratelimit
   proc_create_single_data
+  proc_dointvec
   proc_dointvec_minmax
+  proc_dostring
   property_entries_dup
   property_entries_free
   proto_register
@@ -2247,6 +2590,7 @@
   ptp_clock_unregister
   ptp_find_pin
   put_device
+  put_disk
   put_iova_domain
   __put_task_struct_rcu_cb
   __put_user_1
@@ -2254,14 +2598,19 @@
   __put_user_8
   pv_info
   queue_delayed_work_on
+  queue_limits_commit_update
+  queue_limits_commit_update_frozen
+  queue_limits_stack_bdev
   queue_work_on
   radix_tree_lookup
   radix_tree_tagged
   ___ratelimit
   _raw_read_lock
   _raw_read_lock_bh
+  _raw_read_lock_irqsave
   _raw_read_unlock
   _raw_read_unlock_bh
+  _raw_read_unlock_irqrestore
   _raw_spin_lock
   _raw_spin_lock_bh
   _raw_spin_lock_irq
@@ -2287,6 +2636,8 @@
   rdmsrq_on_cpu
   rdmsrq_safe_on_cpu
   rdmsr_safe_regs_on_cpu
+  read_cache_folio
+  read_cache_page
   refcount_dec_and_mutex_lock
   refcount_warn_saturate
   __ref_stack_chk_guard
@@ -2299,9 +2650,11 @@
   regcache_sync_region
   region_intersects
   register_acpi_notifier
+  __register_blkdev
   __register_chrdev
   register_chrdev_region
   register_die_notifier
+  register_filesystem
   register_netdev
   register_netdevice
   register_pernet_device
@@ -2359,8 +2712,10 @@
   request_any_context_irq
   request_firmware
   request_firmware_direct
+  request_firmware_into_buf
   request_firmware_nowait
   __request_module
+  request_partial_firmware_into_buf
   __request_region
   request_threaded_irq
   reservation_ww_class
@@ -2379,6 +2734,7 @@
   rtc_cmos_write
   rtc_ktime_to_tm
   rtc_lock
+  rtc_valid_tm
   rtnl_dev_link_net_capable
   rtnl_is_locked
   rtnl_link_register
@@ -2386,6 +2742,8 @@
   rtnl_lock
   rtnl_trylock
   rtnl_unlock
+  sb_min_blocksize
+  sb_set_blocksize
   sched_clock
   sched_set_fifo
   sched_set_fifo_low
@@ -2393,12 +2751,36 @@
   schedule_timeout
   schedule_timeout_interruptible
   schedule_timeout_uninterruptible
+  __SCK__tp_func_block_bio_complete
+  __SCK__tp_func_block_bio_remap
   __SCK__tp_func_gpu_mem_total
+  __SCK__tp_func_mei_reg_read
   __SCK__tp_func_xdp_exception
+  scmd_printk
   scnprintf
+  scsi_alloc_request
+  scsi_alloc_sgtables
+  scsi_autopm_get_device
+  scsi_autopm_put_device
+  scsi_block_when_processing_errors
+  scsi_device_get
+  scsi_device_put
+  scsi_execute_cmd
+  scsi_free_sgtables
+  scsi_ioctl
+  scsi_ioctl_block_when_processing_errors
+  scsi_mode_sense
+  scsi_normalize_sense
+  __scsi_register_driver
+  scsi_set_medium_removal
+  scsi_test_unit_ready
+  __SCT__tp_func_block_bio_complete
+  __SCT__tp_func_block_bio_remap
   __SCT__tp_func_gpu_mem_total
+  __SCT__tp_func_mei_reg_read
   __SCT__tp_func_xdp_exception
   __SCT__WARN_trap
+  sdev_prefix_printk
   sdhci_abort_tuning
   __sdhci_add_host
   sdhci_add_host
@@ -2453,11 +2835,13 @@
   securityfs_create_dir
   securityfs_create_file
   securityfs_remove
+  security_inode_init_security
   security_locked_down
   security_sk_clone
   security_sock_graft
   seq_buf_printf
   seq_buf_puts
+  seq_escape_mem
   seq_lseek
   seq_open
   seq_printf
@@ -2480,7 +2864,17 @@
   serio_interrupt
   __serio_register_port
   serio_unregister_port
+  setattr_copy
+  setattr_prepare
+  set_capacity
+  set_capacity_and_notify
+  set_default_d_op
+  set_disk_ro
+  set_memory_uc
+  set_memory_wb
+  set_nlink
   set_normalized_timespec64
+  set_page_dirty
   set_pages_array_wb
   set_pages_array_wc
   set_primary_fwnode
@@ -2510,6 +2904,8 @@
   simple_attr_read
   simple_attr_release
   simple_attr_write
+  simple_fsync
+  simple_inode_init_ts
   simple_open
   simple_read_from_buffer
   simple_write_to_buffer
@@ -2545,6 +2941,9 @@
   sk_free
   skip_spaces
   sk_skb_reason_drop
+  smp_call_function_any
+  smp_call_function_many
+  smp_call_function_single
   smp_call_function_single_async
   snd_card_disconnect
   snd_card_free
@@ -2813,16 +3212,23 @@
   strsep
   strspn
   strstr
+  submit_bio
+  submit_bio_noacct
   __sw_hweight32
   __sw_hweight64
+  __swiotlb_find_pool
   swnode_gpio_undefined
+  sync_dirty_buffer
+  sync_filesystem
   synchronize_irq
   synchronize_net
   synchronize_rcu
   synchronize_srcu
+  sync_inode_metadata
   sysctl_fb_tunnels_only_for_init_net
   sysctl_vals
   sysfs_add_file_to_group
+  sysfs_add_link_to_group
   sysfs_bin_attr_simple_read
   sysfs_create_bin_file
   sysfs_create_file_ns
@@ -2839,6 +3245,7 @@
   sysfs_remove_files
   sysfs_remove_group
   sysfs_remove_link
+  sysfs_remove_link_from_group
   sysfs_streq
   sysfs_unmerge_group
   sysfs_update_group
@@ -2852,6 +3259,7 @@
   system_state
   system_unbound_wq
   system_wq
+  sys_tz
   __tasklet_hi_schedule
   tasklet_init
   tasklet_kill
@@ -2915,6 +3323,7 @@
   timer_init_key
   timer_shutdown_sync
   to_software_node
+  touch_atime
   touchscreen_parse_properties
   touchscreen_report_pos
   trace_event_buffer_commit
@@ -2923,7 +3332,10 @@
   trace_event_raw_init
   trace_event_reg
   trace_handle_return
+  __traceiter_block_bio_complete
+  __traceiter_block_bio_remap
   __traceiter_gpu_mem_total
+  __traceiter_mei_reg_read
   __traceiter_mmap_lock_acquire_returned
   __traceiter_mmap_lock_released
   __traceiter_mmap_lock_start_locking
@@ -2932,10 +3344,15 @@
   __traceiter_write_msr
   __traceiter_xdp_exception
   trace_output_call
+  __tracepoint_block_bio_complete
+  __tracepoint_block_bio_remap
   __tracepoint_gpu_mem_total
+  __tracepoint_mei_reg_read
   __tracepoint_mmap_lock_acquire_returned
   __tracepoint_mmap_lock_released
   __tracepoint_mmap_lock_start_locking
+  tracepoint_probe_register
+  tracepoint_probe_unregister
   __tracepoint_read_msr
   __tracepoint_sched_set_state_tp
   tracepoint_srcu
@@ -2948,7 +3365,11 @@
   trace_seq_putc
   __trace_set_current_state
   __trace_trigger_soft_disabled
+  truncate_inode_pages_final
+  truncate_pagecache
+  truncate_setsize
   try_module_get
+  try_to_free_buffers
   try_wait_for_completion
   tsc_khz
   tso_build_data
@@ -3107,14 +3528,19 @@
   unix_inq_len
   unix_outq_len
   unix_peer_get
+  unload_nls
+  unlock_buffer
+  unlock_new_inode
   unlock_page
   unmap_mapping_range
   unpin_user_page
   unpin_user_pages
   unregister_acpi_notifier
+  unregister_blkdev
   __unregister_chrdev
   unregister_chrdev_region
   unregister_die_notifier
+  unregister_filesystem
   unregister_netdev
   unregister_netdevice_many
   unregister_netdevice_queue
@@ -3261,7 +3687,9 @@
   USER_PTR_MAX
   usleep_range_state
   utf16s_to_utf8s
+  utf32_to_utf8
   utf8s_to_utf16s
+  utf8_to_utf32
   uuid_is_valid
   uuid_null
   __v4l2_async_nf_add_fwnode_remote
@@ -3319,6 +3747,7 @@
   v4l2_subdev_routing_find_opposite_end
   v4l2_subdev_routing_validate
   v4l2_subdev_set_routing_with_fmt
+  __v4l2_subdev_state_get_compose
   __v4l2_subdev_state_get_crop
   __v4l2_subdev_state_get_format
   v4l2_subdev_state_get_opposite_stream_format
@@ -3340,11 +3769,18 @@
   vb2_ioctl_streamoff
   vb2_ioctl_streamon
   vb2_plane_cookie
+  vb2_plane_vaddr
   vb2_queue_change_type
   vb2_queue_init
   vb2_queue_release
   vb2_video_unregister_device
+  vchan_dma_desc_free_list
+  vchan_find_desc
+  vchan_init
+  vchan_tx_desc_free
+  vchan_tx_submit
   vfree
+  vfs_fsync_range
   vga_client_register
   vga_get
   vga_put
@@ -3357,6 +3793,7 @@
   video_firmware_drivers_only
   video_ioctl2
   __video_register_device
+  video_unregister_device
   __virt_addr_valid
   virtio_reset_device
   virtqueue_add_inbuf
@@ -3369,6 +3806,7 @@
   __vlan_find_dev_deep_rcu
   __vlan_get_protocol_offset
   vmalloc_array_noprof
+  __vmalloc_noprof
   vmalloc_noprof
   vmalloc_to_page
   vmap
@@ -3388,8 +3826,10 @@
   wait_for_completion
   wait_for_completion_interruptible
   wait_for_completion_interruptible_timeout
+  wait_for_completion_io_timeout
   wait_for_completion_killable
   wait_for_completion_timeout
+  __wait_on_buffer
   wait_woken
   __wake_up
   wake_up_bit
@@ -3397,6 +3837,9 @@
   wake_up_process
   __wake_up_sync_key
   wake_up_var
+  watchdog_init_timeout
+  watchdog_register_device
+  watchdog_unregister_device
   widget_in_list
   wiphy_apply_custom_regulatory
   wiphy_delayed_work_cancel
@@ -3493,5 +3936,6 @@
   xt_unregister_template
   yield
   zlib_inflate
+  zlib_inflateEnd
   zlib_inflateInit2
   zlib_inflate_workspacesize
