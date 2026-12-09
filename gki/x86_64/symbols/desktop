@@ -56,6 +56,9 @@
   acpi_install_address_space_handler
   acpi_install_notify_handler
   acpi_is_video_device
+  acpi_lpat_free_conversion_table
+  acpi_lpat_get_conversion_table
+  acpi_lpat_raw_to_temp
   acpi_match_device
   acpi_match_device_ids
   acpi_notifier_call_chain
@@ -67,10 +70,13 @@
   acpi_pm_wakeup_event
   acpi_put_table
   acpi_quirk_skip_acpi_ac_and_battery
+  acpi_register_gsi
   acpi_release_mutex
   acpi_remove_address_space_handler
   acpi_remove_notify_handler
+  acpi_run_osc
   acpi_target_system_state
+  acpi_unregister_gsi
   acpi_video_backlight_string
   acpi_walk_namespace
   acpi_walk_resources
@@ -434,6 +440,7 @@
   devm_pinctrl_register
   devm_platform_get_and_ioremap_resource
   devm_platform_ioremap_resource
+  devm_platform_profile_register
   devm_pm_runtime_enable
   devm_pm_set_wake_irq
   devm_regmap_add_irq_chip
@@ -1434,6 +1441,11 @@
   intel_graphics_stolen_res
   intel_scu_ipc_dev_command_with_size
   intel_scu_ipc_dev_simple_command
+  intel_tcc_get_offset
+  intel_tcc_get_offset_mask
+  intel_tcc_get_temp
+  intel_tcc_get_tjmax
+  intel_tcc_set_offset
   interval_tree_insert
   interval_tree_iter_first
   interval_tree_remove
@@ -1450,6 +1462,7 @@
   ioread8
   ioread8_rep
   ioremap
+  iosf_mbi_available
   iosf_mbi_read
   iosf_mbi_write
   iounmap
@@ -2079,6 +2092,8 @@
   platform_get_irq_optional
   platform_get_resource
   platform_get_resource_byname
+  platform_thermal_package_notify
+  platform_thermal_package_rate_control
   pm_generic_runtime_resume
   pm_generic_runtime_suspend
   pm_report_hw_sleep_time
@@ -2106,6 +2121,8 @@
   pnp_get_resource
   pnp_register_driver
   pnp_unregister_driver
+  powercap_register_control_type
+  powercap_unregister_control_type
   power_group_name
   power_supply_changed
   power_supply_get_drvdata
@@ -2517,6 +2534,7 @@
   sysctl_fb_tunnels_only_for_init_net
   sysctl_vals
   sysfs_add_file_to_group
+  sysfs_bin_attr_simple_read
   sysfs_create_bin_file
   sysfs_create_file_ns
   sysfs_create_files
@@ -2578,13 +2596,23 @@
   tb_xdomain_request
   tb_xdomain_response
   tb_xdomain_type
+  thermal_acpi_active_trip_temp
+  thermal_acpi_critical_trip_temp
+  thermal_acpi_hot_trip_temp
+  thermal_acpi_passive_trip_temp
+  thermal_clear_package_intr_status
   thermal_cooling_device_register
   thermal_cooling_device_unregister
+  thermal_tripless_zone_device_register
+  thermal_zone_device
   thermal_zone_device_enable
   thermal_zone_device_priv
   thermal_zone_device_register_with_trips
+  thermal_zone_device_type
   thermal_zone_device_unregister
   thermal_zone_device_update
+  thermal_zone_for_each_trip
+  thermal_zone_set_trip_temp
   this_cpu_off
   time64_to_tm
   timecounter_init
