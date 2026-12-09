@@ -63,6 +63,7 @@
   add_timer
   add_uevent_var
   add_wait_queue
+  allocate_resource
   alloc_chrdev_region
   alloc_pages_node_noprof
   __alloc_skb
@@ -83,6 +84,7 @@
   backlight_force_update
   baswap
   bcmp
+  __bitmap_and
   __bitmap_andnot
   __bitmap_clear
   bitmap_find_next_zero_area_off
@@ -322,6 +324,7 @@
   _dev_notice
   dev_pm_clear_wake_irq
   dev_pm_set_dedicated_wake_irq
+  _dev_printk
   devres_open_group
   devres_release_group
   dev_set_name
@@ -839,6 +842,7 @@
   gpu_buddy_init
   guid_gen
   guid_null
+  handle_nested_irq
   handle_simple_irq
   handle_sysrq
   hash_digest_size
@@ -931,7 +935,12 @@
   i2c_put_adapter
   i2c_recover_bus
   i2c_register_driver
+  i2c_smbus_read_block_data
   i2c_smbus_read_byte
+  i2c_smbus_read_byte_data
+  i2c_smbus_read_i2c_block_data
+  i2c_smbus_write_byte_data
+  i2c_smbus_write_i2c_block_data
   i2c_smbus_xfer
   __i2c_transfer
   i2c_transfer
@@ -985,12 +994,33 @@
   init_wait_entry
   __init_waitqueue_head
   init_wait_var_entry
+  input_alloc_absinfo
   input_allocate_device
+  input_class
+  input_close_device
+  input_default_setkeycode
+  input_device_enabled
   input_event
+  input_ff_create
   input_free_device
+  input_free_minor
+  input_get_new_minor
+  input_match_device_id
+  input_mt_assign_slots
+  input_mt_init_slots
+  input_mt_report_pointer_emulation
+  input_mt_report_slot_state
+  input_mt_sync_frame
+  input_open_device
   input_register_device
+  input_register_handle
+  input_register_handler
+  input_scancode_to_scalar
+  input_set_abs_params
   input_set_capability
   input_unregister_device
+  input_unregister_handle
+  input_unregister_handler
   intel_graphics_stolen_res
   interval_tree_insert
   interval_tree_iter_first
@@ -1020,6 +1050,7 @@
   irq_dispose_mapping
   irq_domain_instantiate
   irq_domain_remove
+  irq_domain_simple_ops
   irq_free_descs
   irq_get_irq_data
   irq_modify_status
@@ -1055,6 +1086,7 @@
   kmem_cache_destroy
   kmem_cache_free
   kmemdup_noprof
+  kmemdup_nul
   kobject_add
   kobject_create_and_add
   kobject_init
@@ -1174,6 +1206,7 @@
   of_device_get_match_data
   of_device_is_compatible
   of_fwnode_ops
+  of_get_child_by_name
   of_get_property
   of_graph_parse_endpoint
   of_irq_get_byname
@@ -1313,6 +1346,7 @@
   pnp_get_resource
   pnp_register_driver
   pnp_unregister_driver
+  power_group_name
   power_supply_changed
   power_supply_get_drvdata
   power_supply_is_system_supplied
@@ -1332,6 +1366,7 @@
   __pskb_pull_tail
   put_device
   __put_task_struct_rcu_cb
+  __put_user_1
   __put_user_4
   __put_user_8
   pv_info
@@ -1402,11 +1437,13 @@
   regulator_set_load
   release_firmware
   __release_region
+  release_resource
   release_sock
   remove_proc_entry
   remove_wait_queue
   request_firmware
   request_firmware_direct
+  request_firmware_nowait
   __request_module
   __request_region
   request_threaded_irq
@@ -1447,6 +1484,9 @@
   serial8250_rx_dma_flush
   serial8250_suspend_port
   serial8250_unregister_port
+  serio_interrupt
+  __serio_register_port
+  serio_unregister_port
   set_pages_array_wb
   set_pages_array_wc
   set_primary_fwnode
@@ -1530,6 +1570,7 @@
   strchr
   strcmp
   strcspn
+  stream_open
   strim
   string_get_size
   strlen
@@ -1556,6 +1597,7 @@
   sysfs_emit
   sysfs_emit_at
   __sysfs_match_string
+  sysfs_merge_group
   sysfs_notify
   sysfs_remove_bin_file
   sysfs_remove_file_ns
@@ -1563,6 +1605,7 @@
   sysfs_remove_group
   sysfs_remove_link
   sysfs_streq
+  sysfs_unmerge_group
   system_dfl_wq
   system_long_wq
   system_percpu_wq
@@ -1576,6 +1619,8 @@
   timer_delete_sync
   timer_init_key
   timer_shutdown_sync
+  touchscreen_parse_properties
+  touchscreen_report_pos
   trace_event_buffer_commit
   trace_event_buffer_reserve
   trace_event_printf
@@ -1745,6 +1790,7 @@
   vunmap
   wait_for_completion
   wait_for_completion_interruptible
+  wait_for_completion_interruptible_timeout
   wait_for_completion_timeout
   wait_woken
   __wake_up
