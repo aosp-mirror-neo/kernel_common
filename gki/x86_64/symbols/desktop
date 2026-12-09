@@ -158,13 +158,21 @@
   cleanup_srcu_struct
   __clear_pages_unrolled
   clflush_cache_range
+  clkdev_create
+  clkdev_drop
   clk_disable
   clk_enable
+  __clk_get_name
+  clk_get_parent
   clk_get_rate
   clk_prepare
+  clk_register_fixed_rate
+  clk_register_fractional_divider
+  clk_register_gate
   clk_round_rate
   clk_set_rate
   clk_unprepare
+  clk_unregister
   compat_only_sysfs_link_entry_to_kobj
   complete
   complete_all
@@ -253,6 +261,7 @@
   __dev_fwnode_const
   dev_get_regmap
   device_add
+  device_add_software_node
   device_create
   device_create_bin_file
   device_create_file
@@ -261,6 +270,7 @@
   device_destroy
   device_find_child
   device_for_each_child
+  device_for_each_child_reverse
   device_get_match_data
   device_get_next_child_node
   device_initialize
@@ -277,6 +287,7 @@
   device_release_driver
   device_remove_bin_file
   device_remove_file
+  device_remove_software_node
   device_reprobe
   device_set_node
   device_set_wakeup_capable
@@ -307,8 +318,10 @@
   __devm_iio_trigger_alloc
   devm_iio_trigger_register
   devm_input_allocate_device
+  __devm_intel_scu_ipc_register
   devm_ioremap
   devm_ioremap_resource
+  devm_ioremap_uc
   devm_ioremap_wc
   devm_kasprintf
   devm_kfree
@@ -322,6 +335,8 @@
   devm_pinctrl_get
   devm_pinctrl_put
   devm_platform_ioremap_resource
+  devm_pm_runtime_enable
+  devm_regmap_add_irq_chip
   __devm_regmap_init
   __devm_regmap_init_i2c
   devm_regulator_bulk_get
@@ -335,8 +350,13 @@
   _dev_notice
   dev_pm_clear_wake_irq
   dev_pm_domain_set
+  dev_pm_qos_expose_latency_tolerance
+  dev_pm_qos_hide_latency_tolerance
   dev_pm_set_dedicated_wake_irq
   _dev_printk
+  devres_add
+  __devres_alloc_node
+  devres_free
   devres_open_group
   devres_release_group
   dev_set_name
@@ -860,6 +880,7 @@
   gpiod_get_value_cansleep
   gpiod_put
   gpiod_remove_lookup_table
+  gpiod_set_raw_value_cansleep
   gpiod_set_value
   gpiod_set_value_cansleep
   gpiod_to_irq
@@ -1051,6 +1072,7 @@
   input_unregister_handle
   input_unregister_handler
   intel_graphics_stolen_res
+  intel_scu_ipc_dev_simple_command
   interval_tree_insert
   interval_tree_iter_first
   interval_tree_remove
@@ -1246,15 +1268,19 @@
   nvmem_cell_put
   nvmem_cell_read
   of_device_get_match_data
+  of_device_is_available
   of_device_is_compatible
+  of_find_compatible_node
   of_fwnode_ops
   of_get_child_by_name
+  of_get_next_child
   of_get_property
   of_graph_parse_endpoint
   of_irq_get_byname
   of_match_device
   of_property_match_string
   of_property_read_bool
+  of_property_read_reg
   of_property_read_variable_u16_array
   of_property_read_variable_u32_array
   of_reserved_mem_region_to_resource
@@ -1338,6 +1364,7 @@
   pci_sriov_get_totalvfs
   pci_sriov_set_totalvfs
   pci_try_reset_function
+  pci_try_set_mwi
   pci_unlock_rescan_remove
   pci_unmap_rom
   pci_unregister_driver
@@ -1361,6 +1388,8 @@
   pinctrl_select_state
   pin_user_pages_fast
   platform_device_add
+  platform_device_add_data
+  platform_device_add_resources
   platform_device_alloc
   platform_device_put
   platform_device_register_full
@@ -1382,6 +1411,7 @@
   pm_runtime_get_if_active
   pm_runtime_get_if_in_use
   __pm_runtime_idle
+  pm_runtime_no_callbacks
   __pm_runtime_resume
   pm_runtime_set_autosuspend_delay
   __pm_runtime_set_status
@@ -1472,6 +1502,7 @@
   regmap_get_device
   __regmap_init
   regmap_multi_reg_write
+  regmap_multi_reg_write_bypassed
   regmap_raw_read
   regmap_raw_write
   regmap_read
@@ -1481,6 +1512,8 @@
   regmap_write
   regulator_bulk_disable
   regulator_bulk_enable
+  regulator_bulk_register_supply_alias
+  regulator_bulk_unregister_supply_alias
   regulator_disable
   regulator_enable
   regulator_set_load
