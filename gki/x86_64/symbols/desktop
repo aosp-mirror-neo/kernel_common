@@ -23,6 +23,7 @@
   acpi_dev_present
   acpi_dev_remove_driver_gpios
   acpi_dev_remove_notify_handler
+  acpi_dev_state_d0
   acpi_disabled
   acpi_evaluate_dsm
   acpi_evaluate_integer
@@ -65,6 +66,7 @@
   add_wait_queue
   allocate_resource
   alloc_chrdev_region
+  alloc_iova
   alloc_pages_node_noprof
   __alloc_skb
   alloc_workqueue_noprof
@@ -115,6 +117,7 @@
   bt_to_errno
   bt_warn
   bt_warn_ratelimited
+  bus_find_device
   bus_for_each_dev
   bus_register
   bus_register_notifier
@@ -136,6 +139,8 @@
   cec_allocate_adapter
   cec_delete_adapter
   cec_fill_conn_info_from_drm
+  cec_notifier_cec_adap_register
+  cec_notifier_cec_adap_unregister
   cec_notifier_conn_register
   cec_notifier_conn_unregister
   cec_notifier_set_phys_addr
@@ -249,6 +254,7 @@
   dev_get_regmap
   device_add
   device_create
+  device_create_bin_file
   device_create_file
   device_create_managed_software_node
   device_del
@@ -260,6 +266,7 @@
   device_initialize
   device_link_add
   device_link_remove
+  device_match_name
   device_property_present
   device_property_read_bool
   device_property_read_string
@@ -268,6 +275,7 @@
   device_property_read_u8_array
   device_register
   device_release_driver
+  device_remove_bin_file
   device_remove_file
   device_reprobe
   device_set_node
@@ -310,19 +318,23 @@
   devm_kstrdup
   devm_led_classdev_register_ext
   devm_memremap
+  devm_nvmem_register
   devm_pinctrl_get
   devm_pinctrl_put
   devm_platform_ioremap_resource
   __devm_regmap_init
   __devm_regmap_init_i2c
   devm_regulator_bulk_get
+  devm_regulator_bulk_get_const
   devm_regulator_bulk_get_enable
   devm_regulator_get
   devm_release_action
   devm_remove_action_nowarn
   devm_request_threaded_irq
+  __devm_v4l2_sensor_clk_get
   _dev_notice
   dev_pm_clear_wake_irq
+  dev_pm_domain_set
   dev_pm_set_dedicated_wake_irq
   _dev_printk
   devres_open_group
@@ -339,10 +351,16 @@
   dma_buf_detach
   dma_buf_dynamic_attach
   dma_buf_export
+  dma_buf_fd
+  dma_buf_get
   dma_buf_invalidate_mappings
   dma_buf_map_attachment
+  dma_buf_map_attachment_unlocked
   dma_buf_put
   dma_buf_unmap_attachment
+  dma_buf_unmap_attachment_unlocked
+  dma_buf_vmap_unlocked
+  dma_buf_vunmap_unlocked
   dma_fence_add_callback
   dma_fence_array_alloc
   dma_fence_array_create
@@ -392,12 +410,14 @@
   dma_resv_wait_timeout
   dma_set_coherent_mask
   dma_set_mask
+  __dma_sync_sg_for_device
   dma_unmap_page_attrs
   dma_unmap_resource
   dma_unmap_sg_attrs
   dmi_check_system
   dmi_first_match
   dmi_get_system_info
+  dmi_match
   dmi_memdev_handle
   dmi_memdev_size
   dmi_memdev_type
@@ -791,6 +811,7 @@
   fasync_helper
   _find_first_bit
   _find_first_zero_bit
+  find_iova
   _find_last_bit
   _find_next_bit
   _find_next_or_bit
@@ -805,15 +826,20 @@
   __folio_put
   __fortify_panic
   fput
+  __free_iova
   free_irq
   __free_pages
+  free_pages
   free_percpu
   freezer_active
   freezing_slow_path
+  fwnode_graph_get_endpoint_by_id
+  fwnode_graph_get_next_endpoint
   fwnode_handle_get
   fwnode_irq_get_byname
   fwnode_property_match_property_string
   fwnode_property_match_string
+  fwnode_property_read_u32_array
   fwnode_property_read_u8_array
   generic_file_llseek
   generic_file_llseek_size
@@ -828,6 +854,7 @@
   get_random_u32
   __get_user_4
   __get_user_8
+  get_zeroed_page_noprof
   gpiod_add_lookup_table
   gpiod_get_optional
   gpiod_get_value_cansleep
@@ -941,6 +968,7 @@
   i2c_smbus_read_i2c_block_data
   i2c_smbus_write_byte_data
   i2c_smbus_write_i2c_block_data
+  i2c_smbus_write_word_data
   i2c_smbus_xfer
   __i2c_transfer
   i2c_transfer
@@ -985,6 +1013,7 @@
   iio_trigger_register
   iio_trigger_unregister
   iio_trigger_using_own
+  init_iova_domain
   init_net
   __init_rwsem
   init_srcu_struct_generic
@@ -1038,6 +1067,8 @@
   ioread8_rep
   ioremap
   iounmap
+  iova_cache_get
+  iova_cache_put
   iov_iter_kvec
   iov_iter_npages
   iov_iter_revert
@@ -1132,6 +1163,17 @@
   lock_sock_nested
   lookup_user_key
   match_string
+  media_create_pad_link
+  media_device_cleanup
+  media_device_init
+  media_device_pci_init
+  __media_device_register
+  media_device_unregister
+  media_entity_pads_init
+  media_entity_pipeline
+  media_entity_remote_pad_unique
+  media_pad_remote_pad_first
+  media_pad_remote_pad_unique
   mem_alloc_profiling_key
   memchr_inv
   memcpy
@@ -1246,9 +1288,11 @@
   pci_dev_put
   pci_dev_unlock
   pci_disable_device
+  pci_disable_msi
   pci_disable_sriov
   pcie_capability_clear_and_set_word_unlocked
   pci_enable_device
+  pci_enable_msi
   pci_enable_sriov
   pci_find_ext_capability
   pci_free_irq_vectors
@@ -1327,10 +1371,14 @@
   platform_get_irq_optional
   platform_get_resource
   platform_get_resource_byname
+  pm_generic_runtime_resume
+  pm_generic_runtime_suspend
   pm_runtime_allow
   __pm_runtime_disable
   pm_runtime_enable
   pm_runtime_forbid
+  pm_runtime_force_resume
+  pm_runtime_force_suspend
   pm_runtime_get_if_active
   pm_runtime_get_if_in_use
   __pm_runtime_idle
@@ -1365,6 +1413,7 @@
   proto_unregister
   __pskb_pull_tail
   put_device
+  put_iova_domain
   __put_task_struct_rcu_cb
   __put_user_1
   __put_user_4
@@ -1499,6 +1548,7 @@
   sg_init_table
   sgl_alloc
   sgl_free
+  __sg_page_iter_dma_next
   __sg_page_iter_next
   __sg_page_iter_start
   shrinker_alloc
@@ -1561,6 +1611,7 @@
   __spi_register_driver
   spi_sync
   spi_sync_locked
+  split_page
   sprintf
   __srcu_read_lock
   __srcu_read_unlock
@@ -1716,6 +1767,7 @@
   unlock_page
   unmap_mapping_range
   unpin_user_page
+  unpin_user_pages
   unregister_acpi_notifier
   __unregister_chrdev
   unregister_chrdev_region
@@ -1761,14 +1813,100 @@
   USER_PTR_MAX
   usleep_range_state
   uuid_is_valid
+  __v4l2_async_nf_add_fwnode_remote
+  v4l2_async_nf_cleanup
+  v4l2_async_nf_init
+  v4l2_async_nf_register
+  v4l2_async_nf_unregister
+  __v4l2_async_register_subdev
+  __v4l2_async_register_subdev_sensor
+  v4l2_async_unregister_subdev
+  v4l2_create_fwnode_links_to_pad
+  __v4l2_ctrl_grab
+  v4l2_ctrl_handler_free
+  v4l2_ctrl_handler_init_class
+  __v4l2_ctrl_handler_setup
+  __v4l2_ctrl_modify_range
+  v4l2_ctrl_new_custom
+  v4l2_ctrl_new_fwnode_properties
+  v4l2_ctrl_new_int_menu
+  v4l2_ctrl_new_std
+  v4l2_ctrl_new_std_menu_items
+  __v4l2_ctrl_s_ctrl
+  __v4l2_ctrl_s_ctrl_int64
+  v4l2_ctrl_subdev_log_status
+  v4l2_ctrl_subdev_subscribe_event
+  v4l2_device_register
+  __v4l2_device_register_subdev
+  __v4l2_device_register_subdev_nodes
+  v4l2_device_unregister
+  v4l2_device_unregister_subdev
+  v4l2_event_queue
+  v4l2_event_subdev_unsubscribe
+  v4l2_event_subscribe
+  v4l2_fh_open
+  __v4l2_find_nearest_size_conditional
+  v4l2_fwnode_device_parse
+  v4l2_fwnode_endpoint_alloc_parse
+  v4l2_fwnode_endpoint_free
+  v4l2_fwnode_endpoint_parse
+  v4l2_g_ctrl
+  v4l2_get_link_freq
+  v4l2_i2c_subdev_init
+  v4l2_link_freq_to_bitmap
+  v4l2_subdev_call_wrappers
+  v4l2_subdev_cleanup
+  v4l2_subdev_disable_streams
+  v4l2_subdev_enable_streams
+  v4l2_subdev_get_fmt
+  v4l2_subdev_has_pad_interdep
+  v4l2_subdev_init
+  __v4l2_subdev_init_finalize
+  v4l2_subdev_link_validate
+  v4l2_subdev_link_validate_default
+  __v4l2_subdev_next_active_route
+  v4l2_subdev_routing_find_opposite_end
+  v4l2_subdev_routing_validate
+  v4l2_subdev_set_routing_with_fmt
+  __v4l2_subdev_state_get_crop
+  __v4l2_subdev_state_get_format
+  v4l2_subdev_state_get_opposite_stream_format
+  v4l2_subdev_state_xlate_streams
   validate_usercopy_range
   __var_waitqueue
+  vb2_buffer_done
+  vb2_dma_sg_memops
+  vb2_fop_mmap
+  vb2_fop_poll
+  vb2_fop_release
+  vb2_ioctl_create_bufs
+  vb2_ioctl_dqbuf
+  vb2_ioctl_expbuf
+  vb2_ioctl_prepare_buf
+  vb2_ioctl_qbuf
+  vb2_ioctl_querybuf
+  vb2_ioctl_reqbufs
+  vb2_ioctl_streamoff
+  vb2_ioctl_streamon
+  vb2_plane_cookie
+  vb2_queue_change_type
+  vb2_queue_init
+  vb2_queue_release
+  vb2_video_unregister_device
   vfree
   vga_client_register
   vga_get
   vga_put
   vga_set_legacy_decoding
+  video_devdata
+  video_device_pipeline_alloc_start
+  video_device_pipeline_start
+  video_device_pipeline_stop
+  video_device_release_empty
   video_firmware_drivers_only
+  video_ioctl2
+  __video_register_device
+  __virt_addr_valid
   virtio_reset_device
   virtqueue_add_inbuf
   virtqueue_add_outbuf
@@ -1785,9 +1923,13 @@
   vmf_insert_pfn
   vmf_insert_pfn_prot
   vm_get_page_prot
+  vm_insert_page
+  vm_map_ram
+  vm_unmap_ram
   vsnprintf
   vsprintf
   vunmap
+  vzalloc_noprof
   wait_for_completion
   wait_for_completion_interruptible
   wait_for_completion_interruptible_timeout
