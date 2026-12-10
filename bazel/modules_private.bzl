@@ -105,6 +105,7 @@ _ARM64_GKI_MODULES_LIST = [
     # keep sorted
     "drivers/android/wonder/wonder.ko",
     "drivers/char/hw_random/cctrng.ko",
+    "drivers/gpio/gpio-shared-proxy.ko",
     "drivers/hwtracing/coresight/coresight.ko",
     "drivers/hwtracing/coresight/coresight-etm4x.ko",
     "drivers/hwtracing/coresight/coresight-funnel.ko",
