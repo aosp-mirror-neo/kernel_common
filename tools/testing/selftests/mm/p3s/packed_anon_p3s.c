@@ -11,6 +11,8 @@
 #include "p3s_harness.h"
 
 #define DEPACK_RACE_ATTEMPTS 1000
+#define CROSS_CPU_WINDOWS 64
+#define CROSS_CPU_MLOCK_WINDOWS 16
 
 static void populate(unsigned char *base)
 {
@@ -423,6 +425,285 @@ TEST(packed_anon_zero_page_promotion)
 	}
 	EXPECT_TRUE(same_pfn(pfn));
 	munmap(reservation, 3 * NATIVE_PAGE_SIZE);
+}
+
+static int pin_cpu(int cpu)
+{
+	cpu_set_t set;
+
+	CPU_ZERO(&set);
+	CPU_SET(cpu, &set);
+	return sched_setaffinity(0, sizeof(set), &set);
+}
+
+static bool pick_two_cpus(cpu_set_t *orig, int *cpu0, int *cpu1)
+{
+	int found = 0;
+	int c;
+
+	CPU_ZERO(orig);
+	if (sched_getaffinity(0, sizeof(*orig), orig))
+		return false;
+
+	for (c = 0; c < CPU_SETSIZE && found < 2; c++) {
+		if (!CPU_ISSET(c, orig))
+			continue;
+		if (!found)
+			*cpu0 = c;
+		else
+			*cpu1 = c;
+		found++;
+	}
+
+	return found == 2;
+}
+
+static bool top_swap_is_zram(void)
+{
+	char line[512], path[256];
+	bool found = false, is_zram = false;
+	int best_prio = 0, prio;
+	FILE *swaps;
+
+	swaps = fopen("/proc/swaps", "re");
+	if (!swaps)
+		return false;
+	if (!fgets(line, sizeof(line), swaps)) {
+		fclose(swaps);
+		return false;
+	}
+	while (fgets(line, sizeof(line), swaps)) {
+		const char *name;
+		bool zram;
+
+		if (sscanf(line, "%255s %*s %*s %*s %d", path, &prio) != 2)
+			continue;
+		name = strrchr(path, '/');
+		zram = !strncmp(name ? name + 1 : path, "zram", 4);
+		if (!found || prio > best_prio) {
+			found = true;
+			best_prio = prio;
+			is_zram = zram;
+		} else if (prio == best_prio) {
+			is_zram = is_zram && zram;
+		}
+	}
+	fclose(swaps);
+	return found && is_zram;
+}
+
+TEST(packed_anon_cross_cpu_fault_packs)
+{
+	const size_t total = CROSS_CPU_WINDOWS * NATIVE_PAGE_SIZE;
+	unsigned char *reservation = NULL, *base;
+	cpu_set_t orig_mask;
+	uint64_t pfn[P3S_SLICES];
+	unsigned int i, s;
+	int cpu0 = -1, cpu1 = -1;
+
+	if (!pick_two_cpus(&orig_mask, &cpu0, &cpu1))
+		SKIP(return, "requires >= 2 affine CPUs");
+
+	base = map_aligned(total, &reservation);
+	ASSERT_NE(base, MAP_FAILED);
+
+	for (i = 0; i < CROSS_CPU_WINDOWS; i++) {
+		unsigned char *win = base + i * NATIVE_PAGE_SIZE;
+
+		ASSERT_EQ(0, pin_cpu(cpu0));
+		memset(win, 0x31, PROCESS_PAGE_SIZE);
+		ASSERT_EQ(0, pin_cpu(cpu1));
+		for (s = 1; s < P3S_SLICES; s++)
+			memset(win + s * PROCESS_PAGE_SIZE, 0x31 + s,
+			       PROCESS_PAGE_SIZE);
+	}
+	ASSERT_EQ(0, sched_setaffinity(0, sizeof(orig_mask), &orig_mask));
+
+	ASSERT_TRUE(read_pfns(base, pfn));
+	if (!pfn[0]) {
+		munmap(reservation, total + NATIVE_PAGE_SIZE);
+		SKIP(return, "PFNs unavailable");
+	}
+	for (i = 0; i < CROSS_CPU_WINDOWS; i++) {
+		unsigned char *win = base + i * NATIVE_PAGE_SIZE;
+
+		ASSERT_TRUE(verify(win));
+		ASSERT_TRUE(read_pfns(win, pfn));
+		ASSERT_TRUE(same_pfn(pfn));
+	}
+
+	munmap(reservation, total + NATIVE_PAGE_SIZE);
+}
+
+TEST(packed_anon_cross_cpu_mlock_packs)
+{
+	const size_t total = CROSS_CPU_MLOCK_WINDOWS * NATIVE_PAGE_SIZE;
+	unsigned char *reservation = NULL, *base;
+	cpu_set_t orig_mask;
+	uint64_t pfn[P3S_SLICES];
+	unsigned int i;
+	int cpu0 = -1, cpu1 = -1;
+
+	if (!pick_two_cpus(&orig_mask, &cpu0, &cpu1))
+		SKIP(return, "requires >= 2 affine CPUs");
+
+	base = map_aligned(total, &reservation);
+	ASSERT_NE(base, MAP_FAILED);
+	if (mlock2(base, total, MLOCK_ONFAULT)) {
+		munmap(reservation, total + NATIVE_PAGE_SIZE);
+		SKIP(return, "mlock2(MLOCK_ONFAULT) unavailable: %s",
+		     strerror(errno));
+	}
+
+	for (i = 0; i < CROSS_CPU_MLOCK_WINDOWS; i++) {
+		unsigned char *win = base + i * NATIVE_PAGE_SIZE;
+
+		ASSERT_EQ(0, pin_cpu(cpu0));
+		memset(win, 0x31, PROCESS_PAGE_SIZE);
+		ASSERT_EQ(0, pin_cpu(cpu1));
+		memset(win + PROCESS_PAGE_SIZE, 0x32, PROCESS_PAGE_SIZE);
+		ASSERT_EQ(0, pin_cpu(cpu0));
+		memset(win + 2 * PROCESS_PAGE_SIZE, 0x33, PROCESS_PAGE_SIZE);
+		ASSERT_EQ(0, pin_cpu(cpu1));
+		memset(win + 3 * PROCESS_PAGE_SIZE, 0x34, PROCESS_PAGE_SIZE);
+	}
+	ASSERT_EQ(0, sched_setaffinity(0, sizeof(orig_mask), &orig_mask));
+
+	ASSERT_TRUE(read_pfns(base, pfn));
+	if (!pfn[0]) {
+		munlock(base, total);
+		munmap(reservation, total + NATIVE_PAGE_SIZE);
+		SKIP(return, "PFNs unavailable");
+	}
+	for (i = 0; i < CROSS_CPU_MLOCK_WINDOWS; i++) {
+		unsigned char *win = base + i * NATIVE_PAGE_SIZE;
+
+		ASSERT_TRUE(verify(win));
+		ASSERT_TRUE(read_pfns(win, pfn));
+		ASSERT_TRUE(same_pfn(pfn));
+	}
+
+	ASSERT_EQ(0, munlock(base, total));
+	munmap(reservation, total + NATIVE_PAGE_SIZE);
+}
+
+TEST(packed_anon_cross_cpu_direct_swapin_packs)
+{
+	const size_t total = CROSS_CPU_WINDOWS * NATIVE_PAGE_SIZE;
+	unsigned char *reservation = NULL, *base;
+	cpu_set_t orig_mask;
+	uint64_t pfn[P3S_SLICES], probe;
+	unsigned int i, s;
+	int cpu0 = -1, cpu1 = -1;
+
+	if (!top_swap_is_zram())
+		SKIP(return, "requires zram as highest-priority swap");
+	if (!pick_two_cpus(&orig_mask, &cpu0, &cpu1))
+		SKIP(return, "requires >= 2 affine CPUs");
+
+	base = map_aligned(total, &reservation);
+	ASSERT_NE(base, MAP_FAILED);
+
+	memset(base, 0x31, PROCESS_PAGE_SIZE);
+	if (!p3s_pfn(base, &probe) || !probe) {
+		munmap(reservation, total + NATIVE_PAGE_SIZE);
+		SKIP(return, "PFNs unavailable");
+	}
+	ASSERT_EQ(0, madvise(base, total, MADV_DONTNEED));
+
+	ASSERT_EQ(0, pin_cpu(cpu1));
+	for (i = 0; i < CROSS_CPU_WINDOWS; i++)
+		memset(base + i * NATIVE_PAGE_SIZE, 0x31, PROCESS_PAGE_SIZE);
+	if (!pageout_reaches_swap(base, total,
+				  CROSS_CPU_WINDOWS * PROCESS_PAGE_SIZE)) {
+		ASSERT_EQ(0, sched_setaffinity(0, sizeof(orig_mask),
+					       &orig_mask));
+		munmap(reservation, total + NATIVE_PAGE_SIZE);
+		SKIP(return, "pageout did not reach swap");
+	}
+
+	for (i = 0; i < CROSS_CPU_WINDOWS; i++) {
+		unsigned char *win = base + i * NATIVE_PAGE_SIZE;
+
+		ASSERT_EQ(0, pin_cpu(cpu0));
+		memset(win, 0x31, PROCESS_PAGE_SIZE);
+		ASSERT_EQ(0, pin_cpu(cpu1));
+		for (s = 1; s < P3S_SLICES; s++)
+			memset(win + s * PROCESS_PAGE_SIZE, 0x31 + s,
+			       PROCESS_PAGE_SIZE);
+	}
+	ASSERT_EQ(0, sched_setaffinity(0, sizeof(orig_mask), &orig_mask));
+
+	for (i = 0; i < CROSS_CPU_WINDOWS; i++) {
+		unsigned char *win = base + i * NATIVE_PAGE_SIZE;
+
+		ASSERT_TRUE(verify(win));
+		ASSERT_TRUE(read_pfns(win, pfn));
+		ASSERT_TRUE(same_pfn(pfn));
+	}
+
+	munmap(reservation, total + NATIVE_PAGE_SIZE);
+}
+
+TEST(packed_anon_cross_cpu_swapcache_swapin_packs)
+{
+	const size_t total = CROSS_CPU_WINDOWS * NATIVE_PAGE_SIZE;
+	unsigned char *reservation = NULL, *base;
+	cpu_set_t orig_mask;
+	uint64_t pfn[P3S_SLICES], before_pfn;
+	unsigned int i;
+	int cpu0 = -1, cpu1 = -1;
+
+	if (!top_swap_is_zram())
+		SKIP(return, "requires zram as highest-priority swap");
+	if (!pick_two_cpus(&orig_mask, &cpu0, &cpu1))
+		SKIP(return, "requires >= 2 affine CPUs");
+
+	base = map_aligned(total, &reservation);
+	ASSERT_NE(base, MAP_FAILED);
+
+	memset(base, 0x31, PROCESS_PAGE_SIZE);
+	if (!p3s_pfn(base, &before_pfn) || !before_pfn) {
+		munmap(reservation, total + NATIVE_PAGE_SIZE);
+		SKIP(return, "PFNs unavailable");
+	}
+	ASSERT_EQ(0, madvise(base, total, MADV_DONTNEED));
+
+	ASSERT_EQ(0, pin_cpu(cpu1));
+	for (i = 0; i < CROSS_CPU_WINDOWS; i++) {
+		unsigned char *win = base + i * NATIVE_PAGE_SIZE;
+
+		memset(win, 0x31, PROCESS_PAGE_SIZE);
+		memset(win + PROCESS_PAGE_SIZE, 0x32, PROCESS_PAGE_SIZE);
+	}
+	if (!pageout_reaches_swap(base, total,
+				  CROSS_CPU_WINDOWS * 2 * PROCESS_PAGE_SIZE)) {
+		ASSERT_EQ(0, sched_setaffinity(0, sizeof(orig_mask),
+					       &orig_mask));
+		munmap(reservation, total + NATIVE_PAGE_SIZE);
+		SKIP(return, "two-slice pageout did not reach swap");
+	}
+
+	/* Stride so swap VMA readahead stays at one page when page-cluster > 0. */
+	for (i = 0; i < CROSS_CPU_WINDOWS; i++) {
+		unsigned int idx = (i * 17) % CROSS_CPU_WINDOWS;
+		unsigned char *win = base + idx * NATIVE_PAGE_SIZE;
+
+		ASSERT_EQ(0, pin_cpu(cpu0));
+		ASSERT_EQ(0x31, win[0]);
+		ASSERT_EQ(0, pin_cpu(cpu1));
+		ASSERT_TRUE(p3s_pfn(win, &before_pfn));
+		memset(win, 0x31, PROCESS_PAGE_SIZE);
+		memset(win + 2 * PROCESS_PAGE_SIZE, 0x33, PROCESS_PAGE_SIZE);
+		memset(win + 3 * PROCESS_PAGE_SIZE, 0x34, PROCESS_PAGE_SIZE);
+		ASSERT_TRUE(verify(win));
+		ASSERT_TRUE(read_pfns(win, pfn));
+		ASSERT_TRUE(same_pfn(pfn));
+		ASSERT_EQ(before_pfn, pfn[0]);
+	}
+	ASSERT_EQ(0, sched_setaffinity(0, sizeof(orig_mask), &orig_mask));
+
+	munmap(reservation, total + NATIVE_PAGE_SIZE);
 }
 
 P3S_HARNESS_4KB_MAIN
