@@ -29,6 +29,7 @@
 
 #undef CREATE_TRACE_POINTS
 #include <trace/hooks/mm.h>
+#include <trace/hooks/vmscan.h>
 
 static void __end_swap_bio_write(struct bio *bio)
 {
@@ -185,6 +186,7 @@ int swap_writepage(struct page *page, struct writeback_control *wbc)
 	int ret;
 
 	if (folio_free_swap(folio)) {
+		trace_android_vh_shrink_folio_lock_owner_clear(folio);
 		folio_unlock(folio);
 		return 0;
 	}
@@ -195,11 +197,13 @@ int swap_writepage(struct page *page, struct writeback_control *wbc)
 	ret = arch_prepare_to_swap(folio);
 	if (ret) {
 		folio_mark_dirty(folio);
+		trace_android_vh_shrink_folio_lock_owner_clear(folio);
 		folio_unlock(folio);
 		return ret;
 	}
 	if (zswap_store(folio)) {
 		folio_start_writeback(folio);
+		trace_android_vh_shrink_folio_lock_owner_clear(folio);
 		folio_unlock(folio);
 		folio_end_writeback(folio);
 		return 0;
@@ -301,6 +305,7 @@ static void swap_writepage_fs(struct page *page, struct writeback_control *wbc)
 
 	count_swpout_vm_event(page_folio(page));
 	set_page_writeback(page);
+	trace_android_vh_shrink_folio_lock_owner_clear(page_folio(page));
 	unlock_page(page);
 	if (wbc->swap_plug)
 		sio = *wbc->swap_plug;
@@ -353,6 +358,7 @@ static void swap_writepage_bdev_sync(struct page *page,
 	count_swpout_vm_event(folio);
 
 	folio_start_writeback(folio);
+	trace_android_vh_shrink_folio_lock_owner_clear(folio);
 	folio_unlock(folio);
 
 	submit_bio_wait(&bio);
@@ -375,6 +381,7 @@ static void swap_writepage_bdev_async(struct page *page,
 	bio_associate_blkg_from_page(bio, folio);
 	count_swpout_vm_event(folio);
 	folio_start_writeback(folio);
+	trace_android_vh_shrink_folio_lock_owner_clear(folio);
 	folio_unlock(folio);
 	submit_bio(bio);
 }
